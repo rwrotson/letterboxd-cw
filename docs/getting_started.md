@@ -9,45 +9,62 @@
 
 ```bash
 git clone <repo-url>
-cd typer-template
+cd letterboxd-cw
 uv sync --all-extras
 uv run pre-commit install
+
+# Optional: install the Playwright browser for the fallback fetch engine
+uv run playwright install chromium
 ```
 
 ## Running the CLI
 
 ```bash
-uv run cli-app --help
-uv run cli-app --version
-uv run cli-app --authors
+uv run letterboxd-cw --help
+uv run letterboxd-cw --version
+```
+
+## A full workflow
+
+```bash
+# 1. Scrape a Letterboxd list into a CSV
+uv run letterboxd-cw scrape \
+  https://letterboxd.com/official/list/letterboxds-top-500-films/ --csv \
+  --output-path ./output --output-name top-500
+
+# 2. Annotate each movie with DoesTheDogDie triggers
+uv run letterboxd-cw analyse ./output/top-500.csv
+
+# 3. Keep only movies WITHOUT a confirmed on-screen dog death
+uv run letterboxd-cw filter ./output/top-500-analysed-*.json \
+  --tags does-the-dog-die --exclude
+
+# Browse the trigger taxonomy at any time
+uv run letterboxd-cw triggers animals
+uv run letterboxd-cw triggers does-a-cat-die   # shows the description
+```
+
+`analyse` also accepts a list URL directly (it scrapes first):
+
+```bash
+uv run letterboxd-cw analyse https://letterboxd.com/official/list/letterboxds-top-500-films/
 ```
 
 ### Global flags
 
-These flags work in front of any subcommand:
+These flags work in front of any command:
 
 ```bash
-# Enable DEBUG logging for the duration of the command
-uv run cli-app --verbose command example-command hello
-
-# Emit machine-readable JSON instead of Rich text
-uv run cli-app --output-format json command example-command hello
-
-# Pipe stdin into a command
-echo "hello" | uv run cli-app command example-command
+uv run letterboxd-cw --verbose analyse ./data/watchlist.csv       # DEBUG logging
+uv run letterboxd-cw --output-format json triggers animals        # machine-readable JSON
 ```
 
 ### Shell completion
 
 ```bash
-# Install completion for the current shell
-uv run cli-app completion install
-
-# Or target a specific shell
-uv run cli-app completion install --shell zsh
-
-# Print the script without installing
-uv run cli-app completion show
+uv run letterboxd-cw completion install
+uv run letterboxd-cw completion install --shell zsh
+uv run letterboxd-cw completion show
 ```
 
 ## Development Commands
@@ -57,99 +74,55 @@ Tasks are available via taskipy — run with `uv run task <name>`:
 ```bash
 uv run task lint        # ruff check .
 uv run task fmt         # ruff format .
-uv run task typecheck   # mypy src/
 uv run task test        # pytest (parallel, 80% coverage enforced)
 uv run task test-fast   # pytest --no-cov -n auto
 uv run task audit       # pip-audit dependency audit
 ```
 
-Or run the tools directly:
+The unit suite is network-free: parsers run against saved HTML fixtures in `tests/fixtures/`, and
+services/commands use the `stub_fetcher` fixture.
 
-```bash
-uv run pytest                        # full suite
-uv run pytest --no-cov               # skip coverage (faster)
-uv run pytest tests/path/to/test.py  # single file
-```
+## Adding a command
 
-## Versioning & Changelog
-
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) — enforced by the `commit-msg` pre-commit hook.
-
-```bash
-uv run cz bump            # bump version, update CHANGELOG, create tag
-uv run cz changelog       # update CHANGELOG without bumping
-uv run cz changelog --dry-run
-```
-
-Bump type is inferred from commits: `fix:` → patch · `feat:` → minor · `feat!:` / `BREAKING CHANGE:` → major.
-
-## Adding a Command Group
-
-1. Create `src/cli_app/cli/commands/my_command.py`:
+1. Create `src/letterboxd_cw/cli/commands/my_command.py` with a `my_command_command` function
+   (do not name the function the same as the module — it shadows the submodule for imports/tests):
 
 ```python
-import structlog
-from typer import Context, Typer
+from typer import Context
 
-from cli_app.utils.console import get_console
-from cli_app.utils.output import OutputFormat, render_output
+from letterboxd_cw.utils.console import get_console
+from letterboxd_cw.utils.output import OutputFormat, render_output
 
-app = Typer()
 console = get_console()
-log = structlog.get_logger()
 
 
-@app.command()
-def my_action(ctx: Context, name: str) -> None:
+def my_command_command(ctx: Context, name: str) -> None:
     """Do something."""
-    log.debug("my_action called", name=name)
-    fmt = ctx.obj.get("output_format", OutputFormat.text) if ctx.obj else OutputFormat.text
-    render_output(
-        {"name": name},
-        fmt,
-        text_render=lambda: console.print(f"Hello, [bold]{name}[/bold]!"),
-    )
+    fmt = ctx.obj.get("output_format", OutputFormat.text)
+    render_output({"name": name}, fmt, text_render=lambda: console.print(f"Hi {name}"))
 ```
 
-2. Export it from `src/cli_app/cli/commands/__init__.py`:
+2. Export it from `commands/__init__.py` and register it in `cli/app.py`:
 
 ```python
-from .my_command import app as my_command_app
-```
-
-3. Register it in `src/cli_app/cli/app.py`:
-
-```python
-from cli_app.cli.commands import my_command_app
-app.add_typer(my_command_app, name="my-command")
-```
-
-### Stdin support
-
-Use `read_stdin_if_piped()` to accept piped input as a fallback when an argument is omitted:
-
-```python
-from cli_app.utils.stdin import read_stdin_if_piped
-
-@app.command()
-def process(ctx: Context, text: str | None = None) -> None:
-    resolved = text if text is not None else read_stdin_if_piped()
-    if not resolved:
-        raise typer.Exit(1)
-    ...
+from letterboxd_cw.cli.commands import my_command_command
+app.command(name="my-command")(my_command_command)
 ```
 
 ## Configuration
 
-Behaviour can be overridden via environment variables or a `.env` file:
+Behaviour is configured via environment variables or a `.env` file (copy `.env.example`):
 
 | Prefix | Controls |
 |--------|----------|
-| `CLI_APP_CONSOLE_*` | Rich console (theme, colors, width) |
-| `CLI_APP_LOG_*` | Log level, file path, rotation, JSON format |
+| `LETTERBOXD_CW_FETCH_*` | Engine, proxies, timeout, retries, throttle, concurrency |
+| `LETTERBOXD_CW_CONSOLE_*` | Rich console (theme, colors, width) |
+| `LETTERBOXD_CW_LOG_*` | Log level, file path, rotation, JSON format |
+| `LETTERBOXD_CW_CONFIG_DIR` / `_OUTPUT_DIR` / `_CACHE_*` | Paths and caching |
 
 ```env
-CLI_APP_LOG_LEVEL=DEBUG
-CLI_APP_LOG_USE_JSON_FORMATTER=true   # JSON logs for Datadog/Loki/etc.
-CLI_APP_CONSOLE_WIDTH=120
+LETTERBOXD_CW_FETCH_ENGINE=curl_cffi
+LETTERBOXD_CW_FETCH_PROXY=http://user:pass@host:port
+LETTERBOXD_CW_FETCH_MIN_DELAY=1.0
+LETTERBOXD_CW_LOG_LEVEL=DEBUG
 ```

@@ -1,7 +1,7 @@
 import pytest
 
-from cli_app.utils.console import get_console
-from cli_app.utils.progress import generate_progress_bar
+from letterboxd_cw.utils.console import get_console
+from letterboxd_cw.utils.progress import generate_progress_bar
 
 
 def test_generate_progress_bar_uses_shared_console() -> None:

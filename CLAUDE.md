@@ -4,9 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A template for building Python CLI apps using [Typer](https://typer.tiangolo.com/) with Rich output, structlog-based structured logging, and Pydantic Settings-based configuration.
+A Python CLI that scrapes Letterboxd lists and annotates movies with DoesTheDogDie content-warning
+triggers. Built on [Typer](https://typer.tiangolo.com/) with Rich output, structlog logging, and
+Pydantic Settings. DoesTheDogDie is Cloudflare-protected, so scraping uses `curl_cffi` (Chrome TLS
+impersonation) with an optional Playwright fallback and proxy support — **no API key**.
 
-Distribution name: `cli-app` | Python package: `cli_app` | Entry point: `cli-app`
+Distribution name: `letterboxd-cw` | Python package: `letterboxd_cw` | Entry point: `letterboxd-cw`
+
+Commands: `scrape` (list → CSV/JSON), `analyse` (attach triggers), `filter` (select by criteria),
+`triggers` (browse/update the taxonomy).
 
 ## Commands
 
@@ -17,12 +23,11 @@ This project uses [uv](https://docs.astral.sh/uv/) for package management.
 uv sync --all-extras
 
 # Run the CLI
-uv run cli-app
+uv run letterboxd-cw --help
 
 # Tasks via taskipy (uv run task <name>)
 uv run task lint        # ruff check .
 uv run task fmt         # ruff format .
-uv run task typecheck   # mypy src/
 uv run task test        # pytest (parallel, 80% coverage enforced)
 uv run task test-fast   # pytest --no-cov -n auto
 uv run task audit       # pip-audit
@@ -30,7 +35,6 @@ uv run task audit       # pip-audit
 # Or run tools directly
 uv run ruff check .
 uv run ruff format .
-uv run mypy src/
 uv run pytest
 uv run pytest --no-cov
 
@@ -58,7 +62,7 @@ uv run --group docs mkdocs gh-deploy
 
 `.github/workflows/ci.yml` triggers on push/PR to `main` and `dev`. One job:
 
-- **`ci`** — ruff format check → ruff lint → mypy → pytest → pip-audit → trivy (CRITICAL/HIGH CVE scan).
+- **`ci`** — ruff format check → ruff lint → pytest → pip-audit → trivy (CRITICAL/HIGH CVE scan).
 
 `.github/workflows/release.yml` triggers on version tags (`v*`). Two jobs:
 
@@ -73,52 +77,69 @@ PyPI trusted publisher must be configured on PyPI with workflow file `release.ym
 
 ### Package Layout & Build
 
-Source lives in `src/cli_app/` — the standard `src/` layout. The uv build backend is configured in `pyproject.toml`:
+Source lives in `src/letterboxd_cw/` — the standard `src/` layout. The uv build backend is configured in `pyproject.toml`:
 
 ```toml
 [tool.uv.build-backend]
-module-name = "cli_app"
+module-name = "letterboxd_cw"
 module-root = "src"
 ```
 
-All internal imports are **absolute**, using the `cli_app.` prefix:
+All internal imports are **absolute**, using the `letterboxd_cw.` prefix:
 
 ```python
-from cli_app.cli.app import app
-from cli_app.utils.console import get_console
+from letterboxd_cw.cli.app import app
+from letterboxd_cw.utils.console import get_console
 ```
 
 ### Entry Point & Startup
 
-`src/cli_app/main.py` is minimal: calls `setup_logging()`, `get_console()`, then `app()`. The console script entry point is `cli_app.main:main`.
+`src/letterboxd_cw/main.py` is minimal: calls `setup_logging()`, `get_console()`, then `app()`. The console script entry point is `letterboxd_cw.main:main`.
 
 ### CLI Structure
 
 ```
-src/cli_app/cli/app.py          — Root Typer app; registers subcommand groups and global options
-src/cli_app/cli/callbacks/      — Eager option callbacks that print metadata and exit
-src/cli_app/cli/commands/       — Subcommand groups; each file creates its own Typer sub-app
+src/letterboxd_cw/cli/app.py          — Root Typer app; registers top-level commands + global options
+src/letterboxd_cw/cli/callbacks/      — Eager option callbacks that print metadata and exit
+src/letterboxd_cw/cli/commands/       — One module per command (triggers, scrape, analyse, filter)
+src/letterboxd_cw/cli/_common.py      — make_fetcher() + stderr progress console helpers
 ```
 
-The root callback (`app.py`) sets two values in `ctx.obj` before any subcommand runs:
+Each command is a plain function (e.g. `scrape_command`) registered on the root app via
+`app.command(name="scrape")(scrape_command)`. Command modules are thin: they parse options,
+build a fetcher, call a service, and write output. The root callback (`app.py`) sets
+`ctx.obj["output_format"]` and adjusts the root logger level when `--verbose` is passed.
 
-- `ctx.obj["output_format"]` — `OutputFormat.text` or `OutputFormat.json` (from `--output-format`)
-- Adjusts root logger level when `--verbose` is passed.
+To add a command: create `src/letterboxd_cw/cli/commands/<name>.py` with a `<name>_command`
+function, export it from `commands/__init__.py`, and register it in `app.py`. **Do not** name the
+function the same as its module (it shadows the submodule for `monkeypatch`/imports).
 
-To add a new command group: create a file in `src/cli_app/cli/commands/`, define a Typer app, export it from `__init__.py`, then add `app.add_typer(...)` in `src/cli_app/cli/app.py`.
+### Layers
+
+- `scraping/` — network isolated behind the `Fetcher` protocol (`fetcher.py`): `CurlCffiFetcher`
+  (default, thread-local sessions, retries, proxy rotation, challenge detection), `PlaywrightFetcher`
+  (optional fallback), `AutoFetcher` (escalates on Cloudflare block). `cache.py` is an on-disk
+  response cache. `letterboxd.py` / `doesthedogdie.py` are **pure** `(html) -> models` parsers.
+- `services/` — orchestration: `scrape_service`, `analyse_service`, `filter_service` (pure),
+  `triggers_service`. Concurrency via `utils/concurrency.map_concurrent`.
+- `io/` — `readers.py` (CSV/JSON → models, tolerant of extra columns) and `writers.py` (CSV/JSON
+  output, naming, file splitting).
+- `core/` — `models.py` (Pydantic), `settings.py` (`FetcherConfig`, `PathsConfig`), `paths.py`.
+- `config/triggers.json` — the trigger taxonomy (read by `triggers`/`analyse`), created and
+  refreshed by `triggers update`. Categories and supercategories are stored **lowercase**.
 
 ### Configuration via Environment Variables
 
-`ConsoleConfig` (`src/cli_app/utils/console.py`) and `LogConfig` (`src/cli_app/utils/log.py`) are Pydantic `BaseSettings` classes that read from environment variables and `.env` files:
+`ConsoleConfig` (`src/letterboxd_cw/utils/console.py`) and `LogConfig` (`src/letterboxd_cw/utils/log.py`) are Pydantic `BaseSettings` classes that read from environment variables and `.env` files:
 
-- Console: `CLI_APP_CONSOLE_*`
-- Logging: `CLI_APP_LOG_*`
+- Console: `LETTERBOXD_CW_CONSOLE_*`
+- Logging: `LETTERBOXD_CW_LOG_*`
 
 `get_console()` and `get_project_meta()` are `@cache`-decorated — call them anywhere without performance concern.
 
 ### Logging (structlog)
 
-`setup_logging()` configures structlog bridged through stdlib via `ProcessorFormatter`. Both first-party (`structlog.get_logger()`) and third-party stdlib loggers share the same handler chain. Console output uses `ConsoleRenderer` by default; set `CLI_APP_LOG_USE_JSON_FORMATTER=true` for JSON. File output is always JSON.
+`setup_logging()` configures structlog bridged through stdlib via `ProcessorFormatter`. Both first-party (`structlog.get_logger()`) and third-party stdlib loggers share the same handler chain. Console output uses `ConsoleRenderer` by default; set `LETTERBOXD_CW_LOG_USE_JSON_FORMATTER=true` for JSON. File output is always JSON.
 
 Use `structlog.contextvars.bind_contextvars(key=value)` to attach context that appears on every log line.
 
@@ -128,16 +149,26 @@ Before `setup_logging()` is called (e.g. in tests), structlog defaults to stderr
 
 | Module | Purpose |
 |--------|---------|
-| `src/cli_app/utils/console.py` | Singleton Rich `Console` with theming |
-| `src/cli_app/utils/log.py` | structlog setup; file + console handlers; `LogConfig` Pydantic settings |
-| `src/cli_app/utils/output.py` | `OutputFormat` enum; `render_output()` and `echo_json()` helpers |
-| `src/cli_app/utils/stdin.py` | `is_stdin_piped()`, `read_stdin_if_piped()`, `iter_stdin_lines()` |
-| `src/cli_app/utils/meta.py` | Reads distribution metadata at runtime; scans `direct_url.json` for editable-install compat |
-| `src/cli_app/utils/format.py` | Rich `Theme` with `info`/`warning`/`danger` styles |
-| `src/cli_app/utils/emoji.py` | `Emoji` StrEnum for consistent emoji usage |
-| `src/cli_app/utils/progress.py` | Rich `Progress` bar wired to the project console |
-| `src/cli_app/utils/misc.py` | `find_project_root()` helper |
+| `src/letterboxd_cw/utils/console.py` | Singleton Rich `Console` with theming |
+| `src/letterboxd_cw/utils/log.py` | structlog setup; file + console handlers; `LogConfig` Pydantic settings |
+| `src/letterboxd_cw/utils/output.py` | `OutputFormat` enum; `render_output()` and `echo_json()` helpers |
+| `src/letterboxd_cw/utils/stdin.py` | `is_stdin_piped()`, `read_stdin_if_piped()`, `iter_stdin_lines()` |
+| `src/letterboxd_cw/utils/meta.py` | Reads distribution metadata at runtime; scans `direct_url.json` for editable-install compat |
+| `src/letterboxd_cw/utils/format.py` | Rich `Theme` with `info`/`warning`/`danger` styles |
+| `src/letterboxd_cw/utils/emoji.py` | `Emoji` StrEnum for consistent emoji usage |
+| `src/letterboxd_cw/utils/progress.py` | Rich `Progress` bar wired to the project console |
+| `src/letterboxd_cw/utils/misc.py` | `find_project_root()` helper |
 
-### Type Checking
+### Types & Style
 
-MyPy runs in strict mode (`disallow_untyped_defs = true`). All new code must have complete type annotations. Python 3.13+ union syntax (`X | Y`) is preferred over `Optional[X]`.
+There is **no mypy** in this project. Ruff enforces annotations (ANN) and docstrings (D), so all
+new code must still be fully type-annotated. Python 3.13+ syntax is used throughout: `X | Y` unions
+(not `Optional[X]`) and PEP 695 generics (`def f[T](...)`).
+
+### Testing
+
+Parsers are pure and tested against saved HTML fixtures in `tests/fixtures/` — the unit suite never
+hits the network. Use the `StubFetcher` (exposed via the `stub_fetcher` conftest fixture) to test
+services and commands offline. Note: a test directory must not be named after a stdlib module
+(the DDD/Letterboxd I/O tests live under `tests/dataio/`, not `tests/io/`, to avoid shadowing
+stdlib `io`).

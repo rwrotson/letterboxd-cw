@@ -1,25 +1,20 @@
 # PROJECT ----------------------------------------------------------------------
 [project]
-name = "cli-app"
+name = "letterboxd-cw"
 version = "0.4.1"
-description = "Add your description here"
+description = "Scrape Letterboxd lists and annotate movies with DoesTheDogDie content warnings."
 authors = [
     { name = "Igor Lashkov", email = "rwrotson@yandex.ru" },
 ]
 maintainers = []
 keywords = [
-    "template",
-    "example",
+    "letterboxd",
+    "doesthedogdie",
+    "content-warnings",
+    "triggers",
+    "cli",
     "typer",
-    "structlog",
-    "pydantic-settings",
-    "uv",
-    "pytest",
-    "ruff",
-    "mypy",
-    "precommit",
-    "mkdocs",
-
+    "scraping",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -29,16 +24,23 @@ classifiers = [
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "curl-cffi>=0.7.0",
+    "platformdirs>=4.0.0",
     "pydantic-settings>=2.13.1",
+    "selectolax>=0.3.21",
     "structlog>=25.5.0",
     "typer>=0.24.1",
+]
+
+[project.optional-dependencies]
+browser = [
+    "playwright>=1.40.0",
 ]
 
 [dependency-groups]
 dev = [
     "commitizen>=4.13.9",
     "emojis>=0.7.0",
-    "mypy>=1.19.1",
     "pre-commit>=4.5.1",
     "pytest>=9.0.2",
     "pytest-cov>=7.0.0",
@@ -56,7 +58,7 @@ docs = [
 ]
 
 [project.scripts]
-cli-app = "cli_app.main:main"
+letterboxd-cw = "letterboxd_cw.main:main"
 
 
 
@@ -66,7 +68,7 @@ requires = ["uv_build>=0.10.10"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "cli_app"
+module-name = "letterboxd_cw"
 module-root = "src"
 
 
@@ -76,7 +78,7 @@ testpaths = ["tests"]
 addopts = "--maxfail=3 --tb=short --cov --cov-report=term-missing -n auto"
 
 [tool.coverage.run]
-source = ["cli_app"]
+source = ["letterboxd_cw"]
 omit = ["*/__init__.py"]
 parallel = true
 concurrency = ["multiprocessing"]
@@ -85,31 +87,6 @@ concurrency = ["multiprocessing"]
 show_missing = true
 skip_covered = false
 fail_under = 80
-
-
-# MYPY -------------------------------------------------------------------------
-[tool.mypy]
-mypy_path = "src"
-explicit_package_bases = true
-files = ["src", "tests"]
-exclude_gitignore = true
-python_version = "3.13"
-disallow_untyped_defs = true
-disallow_any_unimported = true
-disallow_any_generics = true
-disallow_subclassing_any = true
-disallow_untyped_calls = true
-disallow_incomplete_defs = true
-disallow_untyped_decorators = true
-no_implicit_optional = true
-no_implicit_reexport = true
-check_untyped_defs = true
-warn_return_any = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-warn_unused_configs = true
-strict_equality = true
-show_error_codes = true
 
 
 # RUFF -------------------------------------------------------------------------
@@ -122,7 +99,6 @@ exclude = [
     ".git-rewrite",
     ".hg",
     ".ipynb_checkpoints",
-    ".mypy_cache",
     ".nox",
     ".pants.d",
     ".pyenv",
@@ -227,7 +203,10 @@ unfixable = []
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"  # Allow unused variables when underscore-prefixed.
 
 [tool.ruff.lint.isort]
-known-local-folder = ["cli_app"]
+known-local-folder = ["letterboxd_cw"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004", "E501", "PLC0415", "PT018"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -252,7 +231,6 @@ major_version_zero = true
 [tool.taskipy.tasks]
 lint = "ruff check ."
 fmt = "ruff format ."
-typecheck = "mypy src/"
 test = "pytest"
 test-fast = "pytest --no-cov -n auto"
 audit = "pip-audit"

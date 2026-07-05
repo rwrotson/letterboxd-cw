@@ -1,10 +1,10 @@
-"""Generate API reference pages from src/cli_app/ at docs build time."""  # noqa: INP001
+"""Generate API reference pages from src/letterboxd_cw/ at docs build time."""  # noqa: INP001
 
 from pathlib import Path
 
 import mkdocs_gen_files
 
-src = Path(__file__).parent.parent / "src" / "cli_app"
+src = Path(__file__).parent.parent / "src" / "letterboxd_cw"
 nav = mkdocs_gen_files.Nav()
 
 for path in sorted(src.rglob("*.py")):

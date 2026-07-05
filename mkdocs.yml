@@ -1,10 +1,10 @@
-site_name: typer-template
-site_description: A template for building Python CLI apps using Typer with Rich output and structured logging
-repo_url: https://github.com/rwrotson/typer-template
-repo_name: rwrotson/typer-template
+site_name: letterboxd-cw
+site_description: Scrape Letterboxd lists and annotate movies with DoesTheDogDie content warnings
+repo_url: https://github.com/rwrotson/letterboxd-cw
+repo_name: rwrotson/letterboxd-cw
 
 watch:
-  - src/cli_app/
+  - src/letterboxd_cw/
   - .env.example
   - README.md
 

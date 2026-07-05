@@ -1,6 +1,6 @@
 import re
 
-from cli_app.utils.meta import Meta, MetaDict, get_project_meta
+from letterboxd_cw.utils.meta import Meta, MetaDict, get_project_meta
 
 
 def test_fallback_meta() -> None:
@@ -12,7 +12,7 @@ def test_fallback_meta() -> None:
 
 def test_load_from_installed_package_name_and_version() -> None:
     m = Meta.load_from_installed_package()
-    assert m["name"] == "cli-app"
+    assert m["name"] == "letterboxd-cw"
     assert re.match(r"\d+\.\d+\.\d+", str(m["version"]))
 
 

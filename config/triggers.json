@@ -1,0 +1,1570 @@
+[
+  {
+    "href": "does-a-cat-die",
+    "name": "a cat dies",
+    "category": "animal death",
+    "supercategory": "animals",
+    "description": "This trigger is for people who are upset by the death of a feline companion. Cats can form strong bonds with their owners, and their death on screen can be emotionally difficult to watch.",
+    "keywords": "a cat dies does a cat die cats dying cat death, feline death, pet cat death, kitten dies"
+  },
+  {
+    "href": "does-a-dragon-die",
+    "name": "a dragon dies",
+    "category": "animal death",
+    "supercategory": "animals",
+    "description": "This trigger is for viewers who may be attached to a fictional creature's well-being, even if it's a fantasy element like a dragon. This can be especially true if the dragon is portrayed as a sympathetic character.",
+    "keywords": "a dragon dies does a dragon die dragons dying dragon death, mythical creature death"
+  },
+  {
+    "href": "does-a-horse-die",
+    "name": "a horse dies",
+    "category": "animal death",
+    "supercategory": "animals",
+    "description": "This trigger is for people who are upset by the death of a horse. Horses are often seen as majestic creatures, and their death can be a difficult scene to watch, especially for animal lovers or horse enthusiasts.",
+    "keywords": "a horse dies does a horse die horses dying horse death, equine death, foal dies"
+  },
+  {
+    "href": "does-a-pet-die",
+    "name": "a pet dies",
+    "category": "animal death",
+    "supercategory": "animals",
+    "description": "This trigger is a broader category encompassing the death of any animal companion, including dogs, cats, rabbits, hamsters, etc.",
+    "keywords": "a pet dies does a pet die pets die cat dog bird fish, hamster, mouse, pet loss, animal companion death"
+  },
+  {
+    "href": "does-an-animal-die",
+    "name": "an animal dies",
+    "category": "animal death",
+    "supercategory": "animals",
+    "description": "This trigger is a broader category encompassing the death of any animal depicted on screen. It's useful for viewers who are sensitive to animal death in general.",
+    "keywords": "an animal dies does an animal die animals (besides dog/cat/horse) dying (besides a dog, cat or horse) animal cruelty, animal suffering"
+  },
+  {
+    "href": "is-there-a-dead-animal",
+    "name": "there's a dead animal",
+    "category": "animal death",
+    "supercategory": "animals",
+    "description": "This trigger is for viewers who are generally disturbed by the sight of dead animals on screen.",
+    "keywords": "there's a dead animal is there a dead animal dead animals dead animal, animal carcass"
+  },
+  {
+    "href": "are-animals-abused",
+    "name": "animals are abused",
+    "category": "animal distress",
+    "supercategory": "animals",
+    "description": "This trigger is for viewers who are disturbed by scenes of animal cruelty or violence. This can include physical abuse, neglect, or forced fighting.",
+    "keywords": "animals are abused are animals abused animal abuse animal pet abuse torture blood cage trap neglect beaten skinned starve, animal cruelty, animal mistreatment"
+  },
+  {
+    "href": "are-rabbits-harmed",
+    "name": "rabbits are harmed",
+    "category": "animal distress",
+    "supercategory": "animals",
+    "description": "This trigger is for viewers who are specifically upset by the death or mistreatment of rabbits. Rabbits are popular pets and can be seen as vulnerable creatures.",
+    "keywords": "rabbits are harmed are rabbits harmed harmed rabbits rabbit cruelty, rabbit death"
+  },
+  {
+    "href": "is-an-animal-abandoned",
+    "name": "an animal is abandoned",
+    "category": "animal distress",
+    "supercategory": "animals",
+    "description": "This trigger is for people who have a strong emotional connection to animals and are affected by depictions of animal neglect or abandonment. It can be distressing for those who have experienced the loss of a pet or have concerns about animal welfare.",
+    "keywords": "an animal is abandoned is an animal abandoned abandoned animals animal abandonment, pet abandonment, lost pet, animal neglect, cruelty to animals"
+  },
+  {
+    "href": "is-an-animal-sad",
+    "name": "an animal is sad",
+    "category": "animal distress",
+    "supercategory": "animals",
+    "description": "This trigger is for viewers who are affected by scenes depicting animal sadness or distress. This could include animals separated from their young, injured animals, or animals in captivity.",
+    "keywords": "an animal is sad is an animal sad sad animals animal depression, animal loneliness, animal abandonement"
+  },
+  {
+    "href": "is-there-dog-fighting",
+    "name": "there's dog fighting",
+    "category": "animal distress",
+    "supercategory": "animals",
+    "description": "Dog fighting is a cruel and illegal activity that involves forcing dogs to fight each other. Even depictions of dog fighting can be very disturbing.",
+    "keywords": "there's dog fighting is there dog fighting dog fighting <a href='https://www.aspca.org/animal-cruelty/dogfighting' target=\"_blank\">aspca - dog fighting</a> canine dogfighting, dog fighting, animal cruelty"
+  },
+  {
+    "href": "were-animals-harmed-in-the-making",
+    "name": "animals were harmed in the making",
+    "category": "animal distress",
+    "supercategory": "animals",
+    "description": "This trigger is for viewers who are concerned about the ethical treatment of animals in filmmaking. Some older films or films with unrealistic stunts may have used methods that harmed animals.",
+    "keywords": "animals were harmed in the making were animals harmed in the making animals harmed during making ethical treatment of animals, cruelty-free filmmaking"
+  },
+  {
+    "href": "are-there-alligators-or-crocodiles",
+    "name": "there's an alligator or crocodile",
+    "category": "animal phobia",
+    "supercategory": "animals",
+    "description": "This trigger is for people with a fear of large reptiles, such as herpetophobia, a general fear of reptiles or amphibians.",
+    "keywords": "there's an alligator or crocodile are there alligators or crocodiles alligators or crocodiles alligators, crocodiles, herpetophobia"
+  },
+  {
+    "href": "are-there-bugs",
+    "name": "there are bugs",
+    "category": "animal phobia",
+    "supercategory": "animals",
+    "description": "This trigger is for people with entomophobia, a fear of insects. Even brief appearances of bugs can cause anxiety and distress.",
+    "keywords": "there are bugs are there bugs bugs bugs, insects, entomophobia"
+  },
+  {
+    "href": "are-there-sharks",
+    "name": "there are sharks",
+    "category": "animal phobia",
+    "supercategory": "animals",
+    "description": "This trigger is for people with a fear of sharks. Even scenes that don't show shark attacks can be triggering for some viewers.",
+    "keywords": "there are sharks are there sharks sharks sharks, shark attacks, galeophobia "
+  },
+  {
+    "href": "are-there-snakes",
+    "name": "there are snakes",
+    "category": "animal phobia",
+    "supercategory": "animals",
+    "description": "This trigger is for people with ophidiophobia, a fear of snakes. Even brief appearances of snakes can cause anxiety and distress for some viewers.",
+    "keywords": "there are snakes are there snakes snakes snakes, ophidiophobia, snake phobia"
+  },
+  {
+    "href": "are-there-spiders",
+    "name": "there are spiders",
+    "category": "animal phobia",
+    "supercategory": "animals",
+    "description": "This trigger is for people with arachnophobia, a fear of spiders. Even brief appearances of spiders can cause anxiety and distress for some viewers.",
+    "keywords": "there are spiders are there spiders spiders spiders, arachnophobia, spider phobia"
+  },
+  {
+    "href": "are-any-hands-damaged",
+    "name": "hands are damaged",
+    "category": "appendages",
+    "supercategory": "bodily harm",
+    "description": "Depictions of injuries or harm inflicted on hands.",
+    "keywords": "hands are damaged are any hands damaged hand damage finger palm wrist, hand injury, maimed hands, broken hands, cut hands"
+  },
+  {
+    "href": "are-there-dislocations",
+    "name": "someone dislocates something",
+    "category": "appendages",
+    "supercategory": "bodily harm",
+    "description": "Depictions of joints being forced out of their normal position.",
+    "keywords": "someone dislocates something are there dislocations dislocations dislocation, joint injury, pain, injury"
+  },
+  {
+    "href": "does-someone-break-a-bone",
+    "name": "someone breaks a bone",
+    "category": "appendages",
+    "supercategory": "bodily harm",
+    "description": "Depictions of bone fractures.",
+    "keywords": "someone breaks a bone does someone break a bone bones breaking broken bone, injury, fracture, pain"
+  },
+  {
+    "href": "is-there-achilles-tendon-injury",
+    "name": "there's Achilles Tendon injury",
+    "category": "appendages",
+    "supercategory": "bodily harm",
+    "description": "Depictions of injuries to the Achilles tendon.",
+    "keywords": "there's achilles tendon injury is there achilles tendon injury achilles tendon injury ankle foot heal heel, achilles tendon, injury, pain, disability"
+  },
+  {
+    "href": "is-there-amputation",
+    "name": "there's amputation",
+    "category": "appendages",
+    "supercategory": "bodily harm",
+    "description": "Depictions of limbs being removed.",
+    "keywords": "there's amputation is there amputation amputation arm foot feet hand finger toe, amputation, maiming, injury, blood"
+  },
+  {
+    "href": "is-there-finger-toe-mutilation",
+    "name": "there's finger/toe mutilation",
+    "category": "appendages",
+    "supercategory": "bodily harm",
+    "description": "Depictions of injuries to fingers or toes.",
+    "keywords": "there's finger/toe mutilation is there finger/toe mutilation finger or toe mutilation finger injury, toe injury, mutilation, gore"
+  },
+  {
+    "href": "is-there-genital-trauma-mutilation",
+    "name": "there's genital trauma/mutilation",
+    "category": "appendages",
+    "supercategory": "bodily harm",
+    "description": "Graphic depictions of injuries to genitalia.",
+    "keywords": "there's genital trauma/mutilation is there genital trauma/mutilation genital trauma/mutilation penis vagina groin balls scrotum testicles genital injury, mutilation, sexual violence, gore"
+  },
+  {
+    "href": "are-any-teeth-damaged",
+    "name": "teeth are damaged",
+    "category": "head",
+    "supercategory": "bodily harm",
+    "description": "Depictions of injuries to teeth.",
+    "keywords": "teeth are damaged are any teeth damaged teeth damage teeth, injury, dental trauma, pain"
+  },
+  {
+    "href": "does-a-head-get-squashed",
+    "name": "heads get squashed",
+    "category": "head",
+    "supercategory": "bodily harm",
+    "description": "Graphic depictions of heads being crushed or compressed.",
+    "keywords": "heads get squashed does a head get squashed heads getting squashed head trauma, crushed skull, head injury, decapitation"
+  },
+  {
+    "href": "is-there-decapitation",
+    "name": "there's decapitation",
+    "category": "head",
+    "supercategory": "bodily harm",
+    "description": "Depictions of a severed head.",
+    "keywords": "there's decapitation is there decapitation decapitation decapitation, beheading, gore, violence"
+  },
+  {
+    "href": "is-there-eye-mutilation",
+    "name": "there's eye mutilation",
+    "category": "head",
+    "supercategory": "bodily harm",
+    "description": "Graphic depictions of injuries to eyes.",
+    "keywords": "there's eye mutilation is there eye mutilation eye mutilation eye injury, mutilation, gore, violence"
+  },
+  {
+    "href": "does-someone-asphyxiate",
+    "name": "someone asphyxiates",
+    "category": "neck",
+    "supercategory": "bodily harm",
+    "description": "A person is deprived of oxygen, leading to unconsciousness or death.",
+    "keywords": "someone asphyxiates does someone asphyxiate asphyxiation choke breathe suffocate asphyxiation, suffocation, drowning, poisoning"
+  },
+  {
+    "href": "does-someone-struggle-to-breathe",
+    "name": "someone struggles to breathe",
+    "category": "neck",
+    "supercategory": "bodily harm",
+    "description": "Choking, suffocation, strangling, hyperventilating, and other depictions of difficulty in breathing.",
+    "keywords": "someone struggles to breathe does someone struggle to breathe choking choke choking suffocation suffocate strangle strangling breathing difficulties, suffocation, panic, fear"
+  },
+  {
+    "href": "is-someone-choked",
+    "name": "somebody is choked",
+    "category": "neck",
+    "supercategory": "bodily harm",
+    "description": "A person is strangled or suffocated by having their throat constricted.",
+    "keywords": "somebody is choked is someone choked chokings strangle, choking, strangulation, suffocation, asphyxiation"
+  },
+  {
+    "href": "is-there-a-hanging",
+    "name": "there are hangings",
+    "category": "neck",
+    "supercategory": "bodily harm",
+    "description": "Depictions of people suspended by a rope or other object around the neck.",
+    "keywords": "there are hangings is there a hanging hangings noose rope strangle neck, hanging, suicide, death, asphyxiation"
+  },
+  {
+    "href": "is-there-throat-mutilation",
+    "name": "someone's throat is mutilated",
+    "category": "neck",
+    "supercategory": "bodily harm",
+    "description": "Graphic depictions of injuries to the throat or neck.",
+    "keywords": "someone's throat is mutilated is there throat mutilation throat mutilation neck, throat injury, mutilation, gore, violence"
+  },
+  {
+    "href": "does-someone-become-unconscious",
+    "name": "Someone becomes unconscious",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "A person loses consciousness due to injury, illness, or other causes.",
+    "keywords": "someone becomes unconscious does someone become unconscious unconscious unconsciousness, blackout, fainting, coma, anesthetic"
+  },
+  {
+    "href": "does-someone-fall-down-stairs",
+    "name": "someone falls down stairs",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of a person falling down a flight of stairs.",
+    "keywords": "someone falls down stairs does someone fall down stairs falling down stairs step, fall, stairs, injury, head trauma"
+  },
+  {
+    "href": "does-someone-fall-to-their-death",
+    "name": "someone falls to their death",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of a fatal fall.",
+    "keywords": "someone falls to their death does someone fall to their death falling deaths fall, death, fatal injury, impact"
+  },
+  {
+    "href": "does-someone-have-a-seizure",
+    "name": "someone has a seizure",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of uncontrolled electrical activity in the brain.",
+    "keywords": "someone has a seizure does someone have a seizure seizures seizure, convulsion, epilepsy, medical emergency"
+  },
+  {
+    "href": "is-someone-buried-alive",
+    "name": "someone is buried alive",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of a person being buried while still alive.",
+    "keywords": "someone is buried alive is someone buried alive buried alive grave casket claustrophobia claustrophobic burial, alive, suffocation, claustrophobia"
+  },
+  {
+    "href": "is-someone-burned-alive",
+    "name": "someone is burned alive",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of a person being consumed by fire.",
+    "keywords": "someone is burned alive is someone burned alive people being burned alive fire, burn, death, pain"
+  },
+  {
+    "href": "is-someone-crushed-to-death",
+    "name": "someone is crushed to death",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of a person being compressed to death by extreme force.",
+    "keywords": "someone is crushed to death is someone crushed to death crushed to death smush smash crushed, death, injury, trauma"
+  },
+  {
+    "href": "is-someone-stabbed",
+    "name": "someone is stabbed",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of a person being wounded by a sharp object.",
+    "keywords": "someone is stabbed is someone stabbed stabbings knife cut, stabbing, knife, wound, blood"
+  },
+  {
+    "href": "is-someone-tortured",
+    "name": "there's torture",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of inflicting severe pain or suffering.",
+    "keywords": "there's torture is someone tortured torture torture, pain, violence, cruelty"
+  },
+  {
+    "href": "is-there-body-horror",
+    "name": "there's body horror",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Does some sort of experimentation, mutations, or other event happen that warps the body. Graphic and disturbing depictions of physical bodies.",
+    "keywords": "there's body horror is there body horror body horror body horror, gore, grotesque, disturbing"
+  },
+  {
+    "href": "is-there-cannibalism",
+    "name": "there's cannibalism",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of humans consuming human flesh.",
+    "keywords": "there's cannibalism is there cannibalism cannibalism cannibalism, gore, violence, disturbing"
+  },
+  {
+    "href": "is-there-excessive-gore",
+    "name": "there's excessive gore",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Overwhelming amounts of blood, violence, and bodily fluids.",
+    "keywords": "there's excessive gore is there excessive gore excessive gore blood guts bones organs intestine gore, blood, violence, disturbing"
+  },
+  {
+    "href": "is-there-shaving-cutting",
+    "name": "there's shaving/cutting",
+    "category": "whole body",
+    "supercategory": "bodily harm",
+    "description": "Depictions of self-harm or other cutting actions.",
+    "keywords": "there's shaving/cutting is there shaving/cutting shaving or cutting self-harm, cutting, blades, blood"
+  },
+  {
+    "href": "does-a-baby-cry",
+    "name": "a baby cries",
+    "category": "children",
+    "supercategory": "children & babies",
+    "description": "Depictions of a crying infant, which can be irritating or distressing for some viewers.",
+    "keywords": "a baby cries does a baby cry crying babies babies crying baby crying, infant, noise, irritation, distress"
+  },
+  {
+    "href": "does-a-kid-die",
+    "name": "a kid dies",
+    "category": "children",
+    "supercategory": "children & babies",
+    "description": "Depictions of a child's death, whether accidental, intentional, or from illness.",
+    "keywords": "a kid dies does a kid die kids dying child boy girl baby, child death, death of a child, child loss, grief, child mortality"
+  },
+  {
+    "href": "is-an-infant-abducted",
+    "name": "an infant is abducted",
+    "category": "children",
+    "supercategory": "children & babies",
+    "description": "Depictions of a baby or infant being taken away without permission.",
+    "keywords": "an infant is abducted is an infant abducted infant abduction child abduction, kidnapping, missing child, infant abduction, parental fear"
+  },
+  {
+    "href": "are-there-abortions",
+    "name": "someone has an abortion",
+    "category": "pregnancy",
+    "supercategory": "children & babies",
+    "description": "The termination of a pregnancy.",
+    "keywords": "someone has an abortion are there abortions abortions abortion, pregnancy termination, reproductive rights, controversial topic"
+  },
+  {
+    "href": "are-there-babies-or-unborn-children",
+    "name": "there is a baby or unborn child",
+    "category": "pregnancy",
+    "supercategory": "children & babies",
+    "description": "Depictions of a baby or unborn child.",
+    "keywords": "there is a baby or unborn child are there babies or unborn children babies/unborn babies pregnancy, baby, unborn child, childbirth, motherhood"
+  },
+  {
+    "href": "does-a-pregnant-person-die",
+    "name": "a pregnant person dies",
+    "category": "pregnancy",
+    "supercategory": "children & babies",
+    "description": "The death of a pregnant individual.",
+    "keywords": "a pregnant person dies does a pregnant person die pregnant people deaths mother pregnancy death, maternal mortality, loss, grief, sadness"
+  },
+  {
+    "href": "does-someone-miscarry",
+    "name": "someone miscarries",
+    "category": "pregnancy",
+    "supercategory": "children & babies",
+    "description": "The spontaneous loss of a pregnancy before the 20th week.",
+    "keywords": "someone miscarries does someone miscarry miscarriages miscarriage, pregnancy loss, grief, sadness"
+  },
+  {
+    "href": "is-a-baby-stillborn",
+    "name": "a baby is stillborn",
+    "category": "pregnancy",
+    "supercategory": "children & babies",
+    "description": "The birth of a dead baby.",
+    "keywords": "a baby is stillborn is a baby stillborn stillbirths pregnant pregnancy miscarriage baby birth stillbirth, infant death, pregnancy loss, grief, sadness"
+  },
+  {
+    "href": "is-there-childbirth",
+    "name": "there's childbirth",
+    "category": "pregnancy",
+    "supercategory": "children & babies",
+    "description": "Depictions of the process of giving birth.",
+    "keywords": "there's childbirth is there childbirth childbirth pregnancy birth baby pregnant tokophobia childbirth, labor, delivery, motherhood, pregnancy"
+  },
+  {
+    "href": "does-someone-leave-without-saying-goodbye",
+    "name": "someone leaves without saying goodbye",
+    "category": "abandonment",
+    "supercategory": "death, grief & loss",
+    "description": "This trigger is for individuals who have experienced sudden departures or unexpected endings in relationships. It can evoke feelings of rejection, betrayal, and uncertainty.",
+    "keywords": "someone leaves without saying goodbye does someone leave without saying goodbye leave without goodbye sudden departure, unexpected goodbye, ghosting, disappearing act, farewell, leaving without closure"
+  },
+  {
+    "href": "is-a-child-abandoned-by-a-parent",
+    "name": "a child is abandoned by a parent or guardian",
+    "category": "abandonment",
+    "supercategory": "death, grief & loss",
+    "description": "This trigger is for individuals who have experienced or fear abandonment, particularly in childhood. It can evoke strong emotional responses related to loss, fear, and insecurity.",
+    "keywords": "a child is abandoned by a parent or guardian is a child abandoned by a parent child abandonment kid, child abandonment, parental abandonment, orphan, lost child, neglect, desertion"
+  },
+  {
+    "href": "does-a-major-character-die",
+    "name": "a major character dies",
+    "category": "death",
+    "supercategory": "death, grief & loss",
+    "description": "The death of a primary or beloved character.",
+    "keywords": "a major character dies does a major character die major character dies character death, loss, grief, emotional impact"
+  },
+  {
+    "href": "does-a-non-human-character-die",
+    "name": "a non-human character dies",
+    "category": "death",
+    "supercategory": "death, grief & loss",
+    "description": "The death of an animal or fictional creature.",
+    "keywords": "a non-human character dies does a non-human character die non-human death animal death, pet death, loss of companion, empathy"
+  },
+  {
+    "href": "does-someone-die",
+    "name": "someone dies",
+    "category": "death",
+    "supercategory": "death, grief & loss",
+    "description": "A general term for the death of a person.",
+    "keywords": "someone dies does someone die someone dies death, mortality, loss, grief"
+  },
+  {
+    "href": "does-someone-sacrifice-themselves",
+    "name": "someone sacrifices themselves",
+    "category": "death",
+    "supercategory": "death, grief & loss",
+    "description": "A character intentionally dies to save others.",
+    "keywords": "someone sacrifices themselves does someone sacrifice themselves self-sacrifice sacrifice, heroism, selflessness, loss"
+  },
+  {
+    "href": "does-a-family-member-die",
+    "name": "a family member dies",
+    "category": "family",
+    "supercategory": "death, grief & loss",
+    "description": "The death of a relative, causing grief, loss, and family disruption.",
+    "keywords": "a family member dies does a family member die family dies family death, loss, grief, mourning, family dynamics"
+  },
+  {
+    "href": "does-a-parent-die",
+    "name": "a parent dies",
+    "category": "family",
+    "supercategory": "death, grief & loss",
+    "description": "The death of a parent, leading to profound emotional trauma and life changes.",
+    "keywords": "a parent dies does a parent die parents dying parental death, child loss, grief, orphanhood, family trauma"
+  },
+  {
+    "href": "does-someone-cheat",
+    "name": "someone cheats",
+    "category": "family",
+    "supercategory": "death, grief & loss",
+    "description": "A romantic partner engages in infidelity, causing betrayal, heartbreak, and relationship breakdown.",
+    "keywords": "someone cheats does someone cheat cheating infidelity unfaithful betray infidelity, cheating, betrayal, heartbreak, relationship issues"
+  },
+  {
+    "href": "is-a-childs-toy-destroyed",
+    "name": "A child's dear toy is destroyed",
+    "category": "family",
+    "supercategory": "death, grief & loss",
+    "description": "The loss of a beloved toy, symbolizing emotional security and comfort.",
+    "keywords": "a child's dear toy is destroyed is a child's toy destroyed dear toy destruction child kid boy girl teddy toy loss, child grief, childhood trauma, emotional attachment"
+  },
+  {
+    "href": "is-someone-kidnapped",
+    "name": "someone is kidnapped",
+    "category": "family",
+    "supercategory": "death, grief & loss",
+    "description": "A family member is taken away against their will, leading to fear, anxiety, and trauma.",
+    "keywords": "someone is kidnapped is someone kidnapped kidnapping abducted abduction kidnapping, abduction, missing person, family trauma, fear"
+  },
+  {
+    "href": "is-a-priceless-artifact-destroyed",
+    "name": "a priceless artifact is destroyed",
+    "category": "loss",
+    "supercategory": "death, grief & loss",
+    "description": "The destruction of a valuable or irreplaceable object.",
+    "keywords": "a priceless artifact is destroyed is a priceless artifact destroyed artifact destroyed loss of artifact, cultural heritage, historical loss, grief, sadness"
+  },
+  {
+    "href": "is-someone-disabled-played-by-able-bodied",
+    "name": "someone disabled played by able-bodied",
+    "category": "disability",
+    "supercategory": "discrimination",
+    "description": "An able-bodied actor portraying a character with a disability.",
+    "keywords": "someone disabled played by able-bodied is someone disabled played by able-bodied disabled played by able-bodied ableism, misrepresentation, stereotypes, disability representation"
+  },
+  {
+    "href": "is-the-r-slur-used",
+    "name": "the r-slur is used",
+    "category": "disability",
+    "supercategory": "discrimination",
+    "description": "The use of a derogatory term against people with intellectual disabilities.",
+    "keywords": "the r-slur is used is the r-slur used r-slur retard rword r word rslur r slur ableism, hate speech, offensive language, disability discrimination"
+  },
+  {
+    "href": "is-there-copaganda",
+    "name": "there is copaganda",
+    "category": "law enforcement",
+    "supercategory": "discrimination",
+    "description": "Propaganda that portrays law enforcement in a positive light, often ignoring or downplaying issues of police misconduct.",
+    "keywords": "there is copaganda is there copaganda copaganda cop police law copaganda, police propaganda, law enforcement bias, police brutality, systemic racism"
+  },
+  {
+    "href": "is-there-incarceration",
+    "name": "there's incarceration",
+    "category": "law enforcement",
+    "supercategory": "discrimination",
+    "description": "Depictions of imprisonment or confinement.",
+    "keywords": "there's incarceration is there incarceration incarceration jail prison incarceration, prison, jail, confinement, criminal justice system"
+  },
+  {
+    "href": "are-there-transphobic-slurs",
+    "name": "there are transphobic slurs",
+    "category": "lgbtq+",
+    "supercategory": "discrimination",
+    "description": "The use of derogatory terms against transgender people.",
+    "keywords": "there are transphobic slurs are there transphobic slurs transphobic slurs transphobia, hate speech, offensive language, discrimination, prejudice"
+  },
+  {
+    "href": "is-a-trans-person-depicted-predatorily",
+    "name": "a trans person is depicted predatorily",
+    "category": "lgbtq+",
+    "supercategory": "discrimination",
+    "description": "Portraying a transgender person as inherently dangerous or predatory.",
+    "keywords": "a trans person is depicted predatorily is a trans person depicted predatorily trans person depicted predatorily transphobia, stereotypes, harmful representation, violence, prejudice"
+  },
+  {
+    "href": "is-an-lgbt-person-outed",
+    "name": "an LGBT+ person is outed",
+    "category": "lgbtq+",
+    "supercategory": "discrimination",
+    "description": "A person's sexual orientation or gender identity is revealed without their consent.",
+    "keywords": "an lgbt+ person is outed is an lgbt+ person outed lgbt+ person outed outing, privacy violation, discrimination, harassment, lgbtq+ rights"
+  },
+  {
+    "href": "is-there-bisexual-cheating",
+    "name": "there's bisexual cheating",
+    "category": "lgbtq+",
+    "supercategory": "discrimination",
+    "description": "Depictions of infidelity involving a bisexual person.",
+    "keywords": "there's bisexual cheating is there bisexual cheating bisexual cheating bisexual cheating, infidelity, relationship issues, stereotypes, prejudice"
+  },
+  {
+    "href": "is-there-deadnaming-or-birthnaming",
+    "name": "there's deadnaming or birthnaming",
+    "category": "lgbtq+",
+    "supercategory": "discrimination",
+    "description": "Using a person's deadname or birth name after they have transitioned.",
+    "keywords": "there's deadnaming or birthnaming is there deadnaming or birthnaming deadnaming / birthnaming deadnaming, birthnaming, transphobia, disrespect, misgendering"
+  },
+  {
+    "href": "are-there-man-in-a-dress-jokes",
+    "name": "there are \"Man in a dress\" jokes",
+    "category": "prejudice",
+    "supercategory": "discrimination",
+    "description": "Jokes that mock transgender women or men who do not conform to traditional gender roles.",
+    "keywords": "there are \"man in a dress\" jokes are there \"man in a dress\" jokes man in a dress jokes transmisogyny trans gay transphobia, jokes, discrimination, prejudice, hate speech"
+  },
+  {
+    "href": "are-there-fat-jokes",
+    "name": "there's fat jokes",
+    "category": "prejudice",
+    "supercategory": "discrimination",
+    "description": "Jokes that mock or ridicule people based on their weight.",
+    "keywords": "there's fat jokes are there fat jokes fat jokes fatphobia overweight eating disorder fat jokes, body shaming, discrimination, prejudice, bias"
+  },
+  {
+    "href": "are-there-homophobic-slurs",
+    "name": "there are homophobic slurs",
+    "category": "prejudice",
+    "supercategory": "discrimination",
+    "description": "The use of derogatory terms against LGBTQ+ individuals.",
+    "keywords": "there are homophobic slurs are there homophobic slurs homophobic slurs lesbian gay homophobic slurs, hate speech, discrimination, prejudice, bias"
+  },
+  {
+    "href": "does-an-lgbt-person-die",
+    "name": "an LGBT person dies",
+    "category": "prejudice",
+    "supercategory": "discrimination",
+    "description": "The death of an individual who identifies as lesbian, gay, bisexual, transgender, or queer.",
+    "keywords": "an lgbt person dies does an lgbt person die lgbt people dying lgbt death, loss, discrimination, hate crime, prejudice"
+  },
+  {
+    "href": "is-someone-misgendered",
+    "name": "someone is misgendered",
+    "category": "prejudice",
+    "supercategory": "discrimination",
+    "description": "Using an incorrect gender pronoun or term to refer to a person.",
+    "keywords": "someone is misgendered is someone misgendered misgendering <a href='https://www.healthline.com/health/transgender/misgendering'>misgendering: what is it and why is it harmful?</a> misgendering, gender dysphoria, transgender, discrimination, prejudice"
+  },
+  {
+    "href": "is-there-ableist-language-or-behavior",
+    "name": "there's ableist language or behavior",
+    "category": "prejudice",
+    "supercategory": "discrimination",
+    "description": "Language or actions that discriminate against or stigmatize people with disabilities.",
+    "keywords": "there's ableist language or behavior is there ableist language or behavior ableism disabled retarded autistic handicap  ableism, discrimination, prejudice, bias, stereotypes"
+  },
+  {
+    "href": "is-there-aphobia",
+    "name": "there's Aphobia",
+    "category": "prejudice",
+    "supercategory": "discrimination",
+    "description": "Prejudice or discrimination against asexual people.",
+    "keywords": "there's aphobia is there aphobia aphobia acephobia arophobia aphobia, asexuality, discrimination, prejudice, bias"
+  },
+  {
+    "href": "is-there-hate-speech",
+    "name": "someone speaks hate speech",
+    "category": "prejudice",
+    "supercategory": "discrimination",
+    "description": "The use of language that promotes hatred or violence against a particular group.",
+    "keywords": "someone speaks hate speech is there hate speech hate speech hate speech, discrimination, prejudice, bias, bigotry"
+  },
+  {
+    "href": "are-there-usages-of-the-n-word",
+    "name": "someone says the n-word",
+    "category": "race",
+    "supercategory": "discrimination",
+    "description": "The use of a racial slur against Black people.",
+    "keywords": "someone says the n-word are there usages of the n-word n-word usage nigger nigga racism racist white black n-word, racial slur, hate speech, discrimination, racism"
+  },
+  {
+    "href": "does-the-black-guy-die-first",
+    "name": "the black guy dies first",
+    "category": "race",
+    "supercategory": "discrimination",
+    "description": "A trope in which Black characters are disproportionately likely to die in media.",
+    "keywords": "the black guy dies first does the black guy die first black guy dies first racist racism black guy dies first, racial trope, stereotypes, prejudice, discrimination"
+  },
+  {
+    "href": "is-a-minority-misrepresented",
+    "name": "a minority is misrepresented",
+    "category": "race",
+    "supercategory": "discrimination",
+    "description": "Depictions of minority groups in a stereotypical or harmful way.",
+    "keywords": "a minority is misrepresented is a minority misrepresented minority misrepresentation misrepresentation, stereotypes, prejudice, discrimination, bias"
+  },
+  {
+    "href": "is-there-antisemitism",
+    "name": "there's antisemitism",
+    "category": "race",
+    "supercategory": "discrimination",
+    "description": "Prejudice or discrimination against Jewish people.",
+    "keywords": "there's antisemitism is there antisemitism antisemitism <a href='https://www.adl.org/' target='_blank'>anti-defamation league</a> jew jewish nazi holocaust antisemitism, discrimination, prejudice, bias, hate speech"
+  },
+  {
+    "href": "is-there-blackface",
+    "name": "there's blackface",
+    "category": "race",
+    "supercategory": "discrimination",
+    "description": "The wearing of makeup or costumes to imitate or mock Black people.",
+    "keywords": "there's blackface is there blackface blackface blackface, racial minstrelsy, discrimination, prejudice, racism"
+  },
+  {
+    "href": "are-there-demons-or-hell",
+    "name": "there's demons or Hell",
+    "category": "religious",
+    "supercategory": "discrimination",
+    "description": "Depictions of supernatural beings or a place of punishment in the afterlife.",
+    "keywords": "there's demons or hell are there demons or hell demons or hell demons, hell, supernatural, afterlife, religious beliefs"
+  },
+  {
+    "href": "is-religion-discussed",
+    "name": "religion is discussed",
+    "category": "religious",
+    "supercategory": "discrimination",
+    "description": "Depictions or discussions of religious beliefs or practices.",
+    "keywords": "religion is discussed is religion discussed religion discussed religion, faith, spirituality, religious beliefs, religious practices"
+  },
+  {
+    "href": "is-a-male-character-ridiculed-for-crying",
+    "name": "a male character is ridiculed for crying",
+    "category": "sexism",
+    "supercategory": "discrimination",
+    "description": "Depictions of a male character being mocked or shamed for expressing emotions.",
+    "keywords": "a male character is ridiculed for crying is a male character ridiculed for crying male crying ridicule toxic masculinity, gender stereotypes, emotional suppression, prejudice, discrimination"
+  },
+  {
+    "href": "are-there-anti-abortion-themes",
+    "name": "there's anti-abortion themes",
+    "category": "social",
+    "supercategory": "discrimination",
+    "description": "Depictions or discussions that oppose abortion.",
+    "keywords": "there's anti-abortion themes are there anti-abortion themes anti-abortion pro-life prolife anti-abortion, abortion debate, reproductive rights, controversial topic"
+  },
+  {
+    "href": "are-there-fat-suits",
+    "name": "there's fat suits",
+    "category": "social",
+    "supercategory": "discrimination",
+    "description": "The use of costumes to make actors appear overweight.",
+    "keywords": "there's fat suits are there fat suits fat suits fat suits, body shaming, weight stigma, harmful representation"
+  },
+  {
+    "href": "is-existentialism-debated",
+    "name": "existentialism is debated",
+    "category": "social",
+    "supercategory": "discrimination",
+    "description": "Philosophical discussions or exploration of the meaning of life and existence.",
+    "keywords": "existentialism is debated is existentialism debated existentialism existentialism, philosophy, meaning of life, existence, existential crisis"
+  },
+  {
+    "href": "is-someone-homeless",
+    "name": "someone is homeless",
+    "category": "social",
+    "supercategory": "discrimination",
+    "description": "Depictions of individuals without a permanent home.",
+    "keywords": "someone is homeless is someone homeless homelessness homelessness, poverty, social issues, housing crisis"
+  },
+  {
+    "href": "are-needles-syringes-used",
+    "name": "needles/syringes are used",
+    "category": "medical",
+    "supercategory": "medical & health",
+    "description": "The use of sharp objects to inject or withdraw substances.",
+    "keywords": "needles/syringes are used are needles/syringes used needles or syringes are used needles, syringes, injections, medical procedures, fear of needles"
+  },
+  {
+    "href": "does-someone-have-cancer",
+    "name": "someone has cancer",
+    "category": "medical",
+    "supercategory": "medical & health",
+    "description": "Depictions of a person diagnosed with cancer.",
+    "keywords": "someone has cancer does someone have cancer cancer cancer, illness, treatment, fear, loss"
+  },
+  {
+    "href": "is-electro-therapy-used",
+    "name": "electro-therapy is used",
+    "category": "medical",
+    "supercategory": "medical & health",
+    "description": "The use of electrical current to treat medical conditions.",
+    "keywords": "electro-therapy is used is electro-therapy used electro-therapy electrotherapy, shock therapy, medical treatment, pain, discomfort"
+  },
+  {
+    "href": "is-there-a-hospital-scene",
+    "name": "there's a hospital scene",
+    "category": "medical",
+    "supercategory": "medical & health",
+    "description": "Scenes set in a hospital environment.",
+    "keywords": "there's a hospital scene is there a hospital scene hospital scenes hospital, medical setting, illness, fear, anxiety"
+  },
+  {
+    "href": "is-there-a-mental-institution-scene",
+    "name": "there's a mental institution scene",
+    "category": "medical",
+    "supercategory": "medical & health",
+    "description": "Scenes set in a psychiatric facility.",
+    "keywords": "there's a mental institution scene is there a mental institution scene mental institutions mental institution, psychiatric hospital, mental health, stigma, fear"
+  },
+  {
+    "href": "is-there-menstruation",
+    "name": "there's menstruation",
+    "category": "medical",
+    "supercategory": "medical & health",
+    "description": "Depictions of a woman's menstrual cycle.",
+    "keywords": "there's menstruation is there menstruation menstruation menstruation, period, bodily functions, discomfort, shame"
+  },
+  {
+    "href": "does-someone-have-a-chronic-illness",
+    "name": "someone has a chronic illness",
+    "category": "sickness",
+    "supercategory": "medical & health",
+    "description": "Depictions of individuals living with long-term health conditions.",
+    "keywords": "someone has a chronic illness does someone have a chronic illness chronic illnesses chronic illness, disability, medical condition, health challenges"
+  },
+  {
+    "href": "does-someone-have-a-stroke",
+    "name": "someone has a stroke",
+    "category": "sickness",
+    "supercategory": "medical & health",
+    "description": "Depictions of individuals experiencing a stroke, a sudden loss of brain function.",
+    "keywords": "someone has a stroke does someone have a stroke strokes aneurysm clot stroke, brain injury, medical emergency, disability"
+  },
+  {
+    "href": "is-someone-terminally-ill",
+    "name": "someone is terminally ill",
+    "category": "sickness",
+    "supercategory": "medical & health",
+    "description": "Depictions of individuals with a life-threatening illness.",
+    "keywords": "someone is terminally ill is someone terminally ill terminal illness terminal illness, death, mortality, grief, loss"
+  },
+  {
+    "href": "is-there-dementia-alzheimers",
+    "name": "someone has dementia/Alzheimer's",
+    "category": "sickness",
+    "supercategory": "medical & health",
+    "description": "Depictions of individuals with progressive cognitive decline.",
+    "keywords": "someone has dementia/alzheimer's is there dementia/alzheimer's dementia/alzheimer's dementia, alzheimer's disease, memory loss, cognitive impairment"
+  },
+  {
+    "href": "does-someone-abuse-alcohol",
+    "name": "alcohol abuse",
+    "category": "addiction",
+    "supercategory": "mental health",
+    "description": "This trigger involves depictions of excessive or harmful alcohol consumption, which can be triggering for individuals struggling with alcohol addiction or those affected by alcoholism.",
+    "keywords": "alcohol abuse does someone abuse alcohol alcohol abuse alcohol abuse, alcoholism, binge drinking, drunk driving, alcohol addiction, substance abuse"
+  },
+  {
+    "href": "does-someone-use-drugs",
+    "name": "someone uses drugs",
+    "category": "addiction",
+    "supercategory": "mental health",
+    "description": "This trigger encompasses the use of various illicit substances and can be distressing for people recovering from drug addiction, those with family members struggling with addiction, or individuals concerned about the negative impacts of drug use.",
+    "keywords": "someone uses drugs does someone use drugs drug use <a href=\"http://startyourrecovery.org/\">startyourrecovery.org</a> drug use, substance abuse, drug addiction, drug overdose, drug trafficking, illicit substances"
+  },
+  {
+    "href": "is-there-addiction",
+    "name": "there's addiction",
+    "category": "addiction",
+    "supercategory": "mental health",
+    "description": "This trigger refers to the broader concept of addiction, encompassing various behaviors beyond substance abuse. This includes process addictions such as gambling, sex addiction, workaholism, and other compulsive behaviors. It can be triggering for individuals struggling with any form of addiction or those supporting someone with an addiction.",
+    "keywords": "there's addiction is there addiction addiction addiction, dependency, substance abuse, recovery, relapse, withdrawal, gambling addiction, sex addiction, process addiction, compulsive behavior"
+  },
+  {
+    "href": "does-someone-overdose",
+    "name": "someone overdoses",
+    "category": "drugs/alcohol",
+    "supercategory": "mental health",
+    "description": "A person dies or becomes seriously ill due to taking an excessive amount of a substance.",
+    "keywords": "someone overdoses does someone overdose overdose od overdose, drug overdose, substance abuse, death, addiction"
+  },
+  {
+    "href": "are-there-anxiety-attacks",
+    "name": "someone has an anxiety attack",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "A person experiences a sudden surge of intense fear or discomfort.",
+    "keywords": "someone has an anxiety attack are there anxiety attacks anxiety attacks anxiety attack, panic attack, anxiety disorder, mental health"
+  },
+  {
+    "href": "does-someone-have-a-meltdown",
+    "name": "someone has a meltdown",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "A person experiences a sudden and overwhelming emotional outburst.",
+    "keywords": "someone has a meltdown does someone have a meltdown meltdowns panic meltdown, emotional outburst, mental health, autism, sensory overload"
+  },
+  {
+    "href": "does-someone-have-a-mental-illness",
+    "name": "someone has a mental illness",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Depictions of individuals struggling with mental health conditions.",
+    "keywords": "someone has a mental illness does someone have a mental illness mental illness insane crazy mental illness, mental health, mental health awareness, stigma"
+  },
+  {
+    "href": "does-someone-have-an-eating-disorder",
+    "name": "someone has an eating disorder",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Depictions of individuals with disordered eating patterns.",
+    "keywords": "someone has an eating disorder does someone have an eating disorder eating disorders eating disorder, anorexia, bulimia, binge eating disorder, body image"
+  },
+  {
+    "href": "does-someone-suffer-from-ptsd",
+    "name": "someone suffers from PTSD",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Depictions of individuals experiencing post-traumatic stress disorder.",
+    "keywords": "someone suffers from ptsd does someone suffer from ptsd ptsd ptsd, trauma, mental health, anxiety, flashbacks"
+  },
+  {
+    "href": "is-a-mentally-ill-person-violent",
+    "name": "a mentally ill person is violent",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Portraying individuals with mental illnesses as inherently dangerous or violent.",
+    "keywords": "a mentally ill person is violent is a mentally ill person violent violent mentally ill person mental health stigma, stereotypes, harmful representation, violence, prejudice"
+  },
+  {
+    "href": "is-autism-misrepresented",
+    "name": "autism is misrepresented",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Inaccurate or stereotypical depictions of autism spectrum disorder.",
+    "keywords": "autism is misrepresented is autism misrepresented autism misrepresented autism misrepresentation, autism stereotypes, ableism, harmful representation"
+  },
+  {
+    "href": "is-reality-unstable-or-unhinged",
+    "name": "reality is unstable or unhinged",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Depictions of a character experiencing a distorted or fragmented sense of reality.",
+    "keywords": "reality is unstable or unhinged is reality unstable or unhinged reality unhinged unstable reality, unhinged reality, psychosis, mental health, schizophrenia"
+  },
+  {
+    "href": "is-there-aba-therapy",
+    "name": "there's ABA therapy",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Depictions of applied behavior analysis therapy, which can be controversial and potentially harmful.",
+    "keywords": "there's aba therapy is there aba therapy aba therapy aba therapy, autism treatment, controversy, ethical concerns, ableism"
+  },
+  {
+    "href": "is-there-autism-specific-abuse",
+    "name": "Autism specific abuse",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Abuse targeting individuals with autism spectrum disorder.",
+    "keywords": "autism specific abuse is there autism specific abuse autism abuse autism abuse, ableism, discrimination, harassment, violence"
+  },
+  {
+    "href": "is-there-body-dysmorphia",
+    "name": "there's body dysmorphia",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Depictions of individuals with an excessive preoccupation with perceived flaws in their appearance.",
+    "keywords": "there's body dysmorphia is there body dysmorphia body dysmorphia body dysmorphia, body image disorder, mental health, anxiety"
+  },
+  {
+    "href": "is-there-body-dysphoria",
+    "name": "there's body dysphoria",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Depictions of a mismatch between a person's physical sex and their gender identity, otr otherwise feeling dissatisfied with their own bodies.",
+    "keywords": "there's body dysphoria is there body dysphoria body dysphoria body dysphoria, gender dysphoria, transgender, mental health"
+  },
+  {
+    "href": "is-there-d-i-d-misrepresentation",
+    "name": "D.I.D. Misrepresentation",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Inaccurate or stereotypical depictions of dissociative identity disorder.",
+    "keywords": "d.i.d. misrepresentation is there d.i.d. misrepresentation d.i.d. misrepresentation d.i.d. misrepresentation, did stigma, mental health stigma, harmful representation"
+  },
+  {
+    "href": "is-there-dissociation-depersonalization-or-derealization",
+    "name": "there's dissociation, depersonalization, or derealization",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Depictions of a person feeling detached from their own thoughts, feelings, or surroundings.",
+    "keywords": "there's dissociation, depersonalization, or derealization is there dissociation, depersonalization, or derealization dissociation, depersonalization, or derealization dissociation, depersonalization, derealization, mental health, dissociative disorders"
+  },
+  {
+    "href": "is-there-misophonia",
+    "name": "there's misophonia",
+    "category": "mental health",
+    "supercategory": "mental health",
+    "description": "Scenes that trigger misophonia, such as repetitive sounds, eating noises, or other sounds that can be intensely irritating.",
+    "keywords": "there's misophonia is there misophonia misophonia chewing smacking lips eating misophonia, sound sensitivity, sensory overload, mental health, anxiety"
+  },
+  {
+    "href": "is-someone-watched-without-knowing",
+    "name": "someone is watched without knowing",
+    "category": "paranoia",
+    "supercategory": "mental health",
+    "description": "Depictions of a character being observed without their awareness, creating a sense of unease and paranoia.",
+    "keywords": "someone is watched without knowing is someone watched without knowing being watched voyeurism surveillance, watched, unknown observer, paranoia, fear"
+  },
+  {
+    "href": "is-the-fourth-wall-broken",
+    "name": "the fourth wall is broken",
+    "category": "paranoia",
+    "supercategory": "mental health",
+    "description": "The character directly addresses the audience, blurring the lines between reality and fiction, which can be unsettling.",
+    "keywords": "the fourth wall is broken is the fourth wall broken fourth wall fourth wall break, metafiction, audience awareness, paranoia, unease"
+  },
+  {
+    "href": "is-there-a-large-age-gap",
+    "name": "there's a large age gap",
+    "category": "relationships",
+    "supercategory": "mental health",
+    "description": "A significant difference in age between romantic partners.",
+    "keywords": "there's a large age gap is there a large age gap large age gap groom age gap, age difference, relationship dynamics, societal norms, taboo"
+  },
+  {
+    "href": "does-someone-attempt-suicide",
+    "name": "Someone attempts suicide",
+    "category": "self harm",
+    "supercategory": "mental health",
+    "description": "Depictions of a person attempting to take their own life.",
+    "keywords": "someone attempts suicide does someone attempt suicide suicide attempts <a href='https://suicidepreventionlifeline.org/'>national suicide prevention lifeline</a> (1-800-273-8255) suicide attempt, self-harm, mental health, crisis, help"
+  },
+  {
+    "href": "does-someone-die-by-suicide",
+    "name": "someone dies by suicide",
+    "category": "self harm",
+    "supercategory": "mental health",
+    "description": "Depictions of a person taking their own life.",
+    "keywords": "someone dies by suicide does someone die by suicide people dying by suicide <a href='https://suicidepreventionlifeline.org/'>national suicide prevention lifeline</a> (1-800-273-8255) suicide, death, loss, mental health, crisis"
+  },
+  {
+    "href": "does-someone-say-ill-kill-myself",
+    "name": "someone says \"I'll kill myself\"",
+    "category": "self harm",
+    "supercategory": "mental health",
+    "description": "Expressions of suicidal ideation.",
+    "keywords": "someone says \"i'll kill myself\" does someone say \"i'll kill myself\" \"i'll kill myself\" <a href='https://suicidepreventionlifeline.org/'>national suicide prevention lifeline</a> (1-800-273-8255) suicidal ideation, self-harm, mental health, crisis, help"
+  },
+  {
+    "href": "does-someone-self-harm",
+    "name": "someone self harms",
+    "category": "self harm",
+    "supercategory": "mental health",
+    "description": "Depictions of individuals intentionally causing harm to themselves.",
+    "keywords": "someone self harms does someone self harm self harming <a href='https://selfinjury.com/'>s.a.f.e. alternatives®</a> (1-800-dontcut) self-harm, cutting, suicide attempt, mental health, crisis"
+  },
+  {
+    "href": "are-there-bedbugs",
+    "name": "there's bedbugs",
+    "category": "creepy crawly",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of bedbugs or evidence of a bedbug infestation.",
+    "keywords": "there's bedbugs are there bedbugs bedbugs lice flee, bedbugs, infestation, pests, itchy, sleep deprivation"
+  },
+  {
+    "href": "are-there-clowns",
+    "name": "there are clowns",
+    "category": "fear",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of clowns, often associated with childhood trauma and fear.",
+    "keywords": "there are clowns are there clowns clowns clowns, coulrophobia, fear, horror, childhood trauma"
+  },
+  {
+    "href": "are-there-ghosts",
+    "name": "there's ghosts",
+    "category": "fear",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of spirits of the dead, often associated with haunting and supernatural phenomena.",
+    "keywords": "there's ghosts are there ghosts ghosts ghosts, haunting, supernatural, paranormal, fear"
+  },
+  {
+    "href": "are-there-jump-scares",
+    "name": "there are jump scares",
+    "category": "fear",
+    "supercategory": "phobias & sensory",
+    "description": "Sudden and unexpected moments of startling noise or visual effects.",
+    "keywords": "there are jump scares are there jump scares jump scares jump scares, shock, fear, suspense, horror"
+  },
+  {
+    "href": "are-there-mannequins",
+    "name": "there are mannequins",
+    "category": "fear",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of life-sized human models, often associated with uncanny valley and unease.",
+    "keywords": "there are mannequins are there mannequins mannequins wax figures robots animatronic human, mannequins, uncanny valley, fear, horror, discomfort, automatonophobia "
+  },
+  {
+    "href": "are-there-natural-bodies-of-water",
+    "name": "there's natural bodies of water",
+    "category": "fear",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of large, deep bodies of water, often associated with the unknown and danger.",
+    "keywords": "there's natural bodies of water are there natural bodies of water bodies of water lake river ocean stream sea natural bodies of water, ocean, lake, river, fear, unknown"
+  },
+  {
+    "href": "are-there-razors",
+    "name": "there are razors",
+    "category": "fear",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of sharp blades, often associated with danger and self-harm.",
+    "keywords": "there are razors are there razors razors <a href='https://selfinjury.com/'>s.a.f.e. alternatives®</a> (1-800-dontcut) razors, blades, danger, fear, violence"
+  },
+  {
+    "href": "is-someone-possessed",
+    "name": "someone is possessed",
+    "category": "fear",
+    "supercategory": "phobias & sensory",
+    "description": "A person is controlled by a supernatural or evil entity.",
+    "keywords": "someone is possessed is someone possessed demonic possession possession, demonic, supernatural, horror, fear"
+  },
+  {
+    "href": "is-there-a-claustrophobic-scene",
+    "name": "there's a claustrophobic scene",
+    "category": "fear",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of confined spaces that can trigger fear or anxiety in individuals with claustrophobia.",
+    "keywords": "there's a claustrophobic scene is there a claustrophobic scene claustrophobic scenes claustrophobia, fear, anxiety, confined spaces, panic"
+  },
+  {
+    "href": "is-trypophobic-content-shown",
+    "name": "trypophobic content is shown",
+    "category": "fear",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of clusters of small holes or bumps, which can trigger a fear response in some people.",
+    "keywords": "trypophobic content is shown is trypophobic content shown trypophobia trypophobia, fear, horror, discomfort, phobia"
+  },
+  {
+    "href": "does-someone-spit",
+    "name": "there's spitting",
+    "category": "gross",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of a person expelling saliva.",
+    "keywords": "there's spitting does someone spit spitting spitting, saliva, bodily fluids, gross, disrespectful"
+  },
+  {
+    "href": "does-someone-vomit",
+    "name": "someone vomits",
+    "category": "gross",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of a person expelling stomach contents.",
+    "keywords": "someone vomits does someone vomit vomiting vomiting, nausea, sickness, gross, disgusting"
+  },
+  {
+    "href": "does-someone-wet-soil-themselves",
+    "name": "someone wets/soils themselves",
+    "category": "gross",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of a person urinating or defecating on themselves or in their pants.",
+    "keywords": "someone wets/soils themselves does someone wet/soil themselves wet/soiled pants poop piss shit pee tinkle shat urination, defecation, bodily waste, gross, embarrassing"
+  },
+  {
+    "href": "is-someone-eaten",
+    "name": "someone is eaten",
+    "category": "gross",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of a person being consumed by another creature or entity.",
+    "keywords": "someone is eaten is someone eaten someone is eaten cannibalism, predation, gore, horror, disturbing"
+  },
+  {
+    "href": "is-there-audio-gore",
+    "name": "There's audio gore",
+    "category": "gross",
+    "supercategory": "phobias & sensory",
+    "description": "Sound effects that depict violence, injury, or bodily fluids.",
+    "keywords": "there's audio gore is there audio gore audio gore audio gore, sound effects, violence, gross, disturbing"
+  },
+  {
+    "href": "is-there-defecation",
+    "name": "someone defecates",
+    "category": "gross",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of a person defecating on-screen.",
+    "keywords": "someone defecates is there defecation defecation shit fart deficate feces, poop, bodily waste, gross, disgusting"
+  },
+  {
+    "href": "is-there-farting",
+    "name": "there's farting",
+    "category": "gross",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of flatulence.",
+    "keywords": "there's farting is there farting farting farting, gas, bodily waste, gross, embarrassing"
+  },
+  {
+    "href": "are-there-flashing-lights-or-images",
+    "name": "there's flashing lights or images",
+    "category": "noxious",
+    "supercategory": "phobias & sensory",
+    "description": "Rapidly flashing lights or images that can trigger seizures or discomfort in some viewers.",
+    "keywords": "there's flashing lights or images are there flashing lights or images flashing lights or images strobe seizure laser flashing lights, flashing images, seizure warning, epilepsy, discomfort"
+  },
+  {
+    "href": "are-there-sudden-loud-noises",
+    "name": "there are sudden loud noises",
+    "category": "noxious",
+    "supercategory": "phobias & sensory",
+    "description": "Unexpected loud sounds that can startle or frighten viewers.",
+    "keywords": "there are sudden loud noises are there sudden loud noises sudden loud noises bang loud noises, startling sounds, jump scares, fear, anxiety"
+  },
+  {
+    "href": "are-there-underwater-scenes",
+    "name": "there's underwater scenes",
+    "category": "noxious",
+    "supercategory": "phobias & sensory",
+    "description": "Scenes set underwater, which can be disorienting or claustrophobic for some viewers.",
+    "keywords": "there's underwater scenes are there underwater scenes underwater scenes underwater scenes, claustrophobia, disorientation, fear, anxiety"
+  },
+  {
+    "href": "is-there-obscene-language-gestures",
+    "name": "there is obscene language/gestures",
+    "category": "noxious",
+    "supercategory": "phobias & sensory",
+    "description": "Offensive or vulgar language or gestures that can be disturbing or offensive.",
+    "keywords": "there is obscene language/gestures is there obscene language/gestures obscene language/gestures curse word bad fuck shit cunt cock tits obscene language, vulgar gestures, offensive content, disturbing, inappropriate, swearing, swear words"
+  },
+  {
+    "href": "is-there-screaming",
+    "name": "there's screaming",
+    "category": "noxious",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of people screaming, which can be distressing or alarming.",
+    "keywords": "there's screaming is there screaming screaming yell screaming, shouting, noise, distress, fear"
+  },
+  {
+    "href": "is-there-shakey-cam",
+    "name": "shaky cam is used",
+    "category": "noxious",
+    "supercategory": "phobias & sensory",
+    "description": "A handheld camera technique that can create a sense of disorientation or unease.",
+    "keywords": "shaky cam is used is there shakey cam shaky cam shaky cam, handheld camera, disorientation, unease, nausea"
+  },
+  {
+    "href": "are-there-end-credit-scenes",
+    "name": "there's end credits scenes?",
+    "category": "spoiler",
+    "supercategory": "phobias & sensory",
+    "description": "Additional content shown after the main credits.",
+    "keywords": "there's end credits scenes? are there end credit scenes end credit scenes stinger end credits scene, bonus content, extra scenes"
+  },
+  {
+    "href": "does-it-have-a-sad-ending",
+    "name": "the ending is sad",
+    "category": "spoiler",
+    "supercategory": "phobias & sensory",
+    "description": "A conclusion that evokes feelings of sadness or loss.",
+    "keywords": "the ending is sad does it have a sad ending sad endings sad ending, bittersweet ending, tragic ending, emotional impact"
+  },
+  {
+    "href": "is-santa-et-al-spoiled",
+    "name": "Santa (et al) is spoiled",
+    "category": "spoiler",
+    "supercategory": "phobias & sensory",
+    "description": "Depictions of characters revealing the truth about fictional or mythical figures, such as Santa Claus, the Easter Bunny, or the Tooth Fairy, to children who believe in them. This can lead to disappointment, disillusionment, and a loss of innocence.",
+    "keywords": "santa (et al) is spoiled is santa (et al) spoiled santa (et al) spoilers santa claus, easter bunny, tooth fairy, childhood beliefs, disillusionment, disappointment, loss of innocence"
+  },
+  {
+    "href": "are-there-incestuous-relationships",
+    "name": "there are incestuous relationships",
+    "category": "sex",
+    "supercategory": "sexual content/assault",
+    "description": "Sexual relationships between close family members.",
+    "keywords": "there are incestuous relationships are there incestuous relationships incest national sexual assault hotline <a href='https://www.rainn.org/'>800.656.4673</a> incest, incestuous relationships, taboo, harmful, illegal"
+  },
+  {
+    "href": "are-there-nude-scenes",
+    "name": "there are nude scenes",
+    "category": "sex",
+    "supercategory": "sexual content/assault",
+    "description": "Depictions of naked bodies.",
+    "keywords": "there are nude scenes are there nude scenes nude scenes naked sex boob penis butt ass nudity, nakedness, sexual content, explicit content, nudity"
+  },
+  {
+    "href": "does-someone-lose-their-virginity",
+    "name": "someone loses their virginity",
+    "category": "sex",
+    "supercategory": "sexual content/assault",
+    "description": "A person engages in sexual intercourse for the first time.",
+    "keywords": "someone loses their virginity does someone lose their virginity lose virginity virginity loss, sexual experience, personal milestone, societal norms"
+  },
+  {
+    "href": "is-a-minor-sexualized",
+    "name": "a minor is sexualized",
+    "category": "sex",
+    "supercategory": "sexual content/assault",
+    "description": "Depictions of children in a sexual manner, including suggestive poses, clothing, or language.",
+    "keywords": "a minor is sexualized is a minor sexualized sexualized minor child sexualization, child exploitation, sexual abuse, pedophilia"
+  },
+  {
+    "href": "is-someone-sexually-objectified",
+    "name": "someone is sexually objectified",
+    "category": "sex",
+    "supercategory": "sexual content/assault",
+    "description": "A person is treated as a sexual object rather than a human being.",
+    "keywords": "someone is sexually objectified is someone sexually objectified sexual objectification sexual objectification, objectification, sexism, misogyny, body shaming"
+  },
+  {
+    "href": "is-there-bdsm",
+    "name": "there's BDSM",
+    "category": "sex",
+    "supercategory": "sexual content/assault",
+    "description": "Depictions of bondage, discipline, dominance, submission, and masochism.",
+    "keywords": "there's bdsm is there bdsm bdsm bondage bdsm, kink, consensual non-monogamy, sexual practices"
+  },
+  {
+    "href": "is-there-bestiality",
+    "name": "there's bestiality",
+    "category": "sex",
+    "supercategory": "sexual content/assault",
+    "description": "Depictions of sexual acts involving animals.",
+    "keywords": "there's bestiality is there bestiality bestiality bestiality, zoophilia, animal abuse, illegal, harmful"
+  },
+  {
+    "href": "is-there-sexual-content",
+    "name": "there is sexual content",
+    "category": "sex",
+    "supercategory": "sexual content/assault",
+    "description": "Depictions of sexual acts or behaviors.",
+    "keywords": "there is sexual content is there sexual content sexual content sexual content, explicit content, sex scenes, erotic content"
+  },
+  {
+    "href": "are-there-jokes-about-sexual-assault-on-men",
+    "name": "sexual assault on men is a joke",
+    "category": "sexual assault",
+    "supercategory": "sexual content/assault",
+    "description": "Sexual assault on a male might be played of as funny or less serious than if the victim were a woman.",
+    "keywords": "sexual assault on men is a joke are there jokes about sexual assault on men sexual assault on men is a joke sex, sexual assault, harassment"
+  },
+  {
+    "href": "is-sexual-assault-mentioned",
+    "name": "sexual assault is mentioned",
+    "category": "sexual assault",
+    "supercategory": "sexual content/assault",
+    "description": "Sexual assault of any kind is mentioned, whether it might be recounting an event or a tasteless joke.",
+    "keywords": "sexual assault is mentioned is sexual assault mentioned sexual assault mentions sex, sexual assault, rape"
+  },
+  {
+    "href": "is-someone-sexually-assaulted",
+    "name": "someone is sexually assaulted",
+    "category": "sexual assault",
+    "supercategory": "sexual content/assault",
+    "description": "A character is sexually assaulted or harassed.",
+    "keywords": "someone is sexually assaulted is someone sexually assaulted sexual assault <span>more info:&nbsp;</span><a href='https://www.unconsentingmedia.org/#{item ? ('items/' + (item.umid ? item.umid : 'search?q=' + encodeuricomponent(item.name))) : ''}' target='_blank'>unconsentingmedia.org</a> sex, sexual assault, harassment, rape, molest"
+  },
+  {
+    "href": "is-someone-sexually-assaulted-onscreen",
+    "name": "someone is sexually assaulted onscreen",
+    "category": "sexual assault",
+    "supercategory": "sexual content/assault",
+    "description": "A character is sexually assaulted on screen.",
+    "keywords": "someone is sexually assaulted onscreen is someone sexually assaulted onscreen onscreen sexual assaulted <a href='https://www.rainn.org/resources'>national sexual assault hotline</a> sex, sexual assault, rape, molest"
+  },
+  {
+    "href": "is-there-pedophilia",
+    "name": "there's pedophilia",
+    "category": "sexual assault",
+    "supercategory": "sexual content/assault",
+    "description": "Pedophillia is shown or mentioned.",
+    "keywords": "there's pedophilia is there pedophilia pedophilia paedophilia, pedophilia, child abuse"
+  },
+  {
+    "href": "are-there-abusive-parents",
+    "name": "there's abusive parents",
+    "category": "abuse",
+    "supercategory": "violence",
+    "description": "This trigger encompasses a broad range of parental abuse, including physical, emotional, and psychological harm. It can be deeply traumatic for survivors of child abuse and those who have witnessed or experienced parental dysfunction.",
+    "keywords": "there's abusive parents are there abusive parents abusive parents child abuse, parental abuse, neglect, emotional neglect, physical abuse, psychological abuse"
+  },
+  {
+    "href": "does-an-abused-person-forgive-their-abuser",
+    "name": "the abused forgives their abuser",
+    "category": "abuse",
+    "supercategory": "violence",
+    "description": "Seeing abusers be forgiven or absolved of their actions can be very painful for abuse victims, particularly when the forgiveness is portrayed as something the victim \"owes\" to the abuser or the victim is portrayed as being bitter/ungrateful for things the abuser did for them/selfish/otherwise bad or in the wrong until they forgive the abuser.",
+    "keywords": "the abused forgives their abuser does an abused person forgive their abuser abused forgives abuser forgiveness, reconciliation, victim empowerment, survivor's journey, complex trauma"
+  },
+  {
+    "href": "does-the-abused-become-the-abuser",
+    "name": "the abused becomes the abuser",
+    "category": "abuse",
+    "supercategory": "violence",
+    "description": "This trigger depicts a cycle of violence where a victim of abuse becomes the perpetrator. It can be triggering for survivors of abuse who struggle with feelings of guilt or shame, or those who fear repeating the cycle.",
+    "keywords": "the abused becomes the abuser does the abused become the abuser abused becomes abuser <a href='https://www.thehotline.org'>national domestic violence hotline</a> (1-800-799-7233) cycle of violence, abuser victim, intergenerational trauma, trauma bonding, learned behavior"
+  },
+  {
+    "href": "is-a-child-abused",
+    "name": "there's child abuse",
+    "category": "abuse",
+    "supercategory": "violence",
+    "description": "This trigger specifically focuses on the abuse of children, which can be particularly disturbing and upsetting. It can be triggering for survivors of child abuse, those who work with children, and individuals who have a strong protective instinct towards children.",
+    "keywords": "there's child abuse is a child abused child abuse <a href='https://www.childhelp.org/child-abuse/'>national child abuse hotline</a> (1-800-4-a-child) child abuse, child neglect, child exploitation, child endangerment, child maltreatment"
+  },
+  {
+    "href": "is-a-woman-brutalized-for-spectacle",
+    "name": "a woman is brutalized for spectacle",
+    "category": "abuse",
+    "supercategory": "violence",
+    "description": "Many women are victims of physical violence and abuse. Women in media are often made into narrative props that get used as targets for violence, for shock value. This may overlap with some cases of other categories, but encompasses the broader range of situations where women are made into hapless victims of brutal treatment, for shock. Being able to know, beforehand, whether a piece of media includes this trope would be greatly beneficial to many women.",
+    "keywords": "a woman is brutalized for spectacle is a woman brutalized for spectacle women brutalized for spectacle violence against women, female victimization, exploitation, brutality, misogyny"
+  },
+  {
+    "href": "is-someone-abused-with-a-belt",
+    "name": "someone is abused with a belt",
+    "category": "abuse",
+    "supercategory": "violence",
+    "description": "This trigger specifically refers to physical abuse involving a belt, which can be a particularly visceral form of violence. It can be triggering for survivors of physical abuse and those who have fears of bodily harm.",
+    "keywords": "someone is abused with a belt is someone abused with a belt abuse with belt physical abuse, domestic violence, child abuse, belt beating, corporal punishment"
+  },
+  {
+    "href": "is-someone-gaslighted",
+    "name": "someone gets gaslighted",
+    "category": "abuse",
+    "supercategory": "violence",
+    "description": "Gaslighting is a form of psychological manipulation where a person is made to question their own sanity or perception of reality. This trigger can be distressing for survivors of emotional abuse and those who are particularly vulnerable to manipulation.",
+    "keywords": "someone gets gaslighted is someone gaslighted gaslighting gaslighting, psychological abuse, manipulation, mind games, emotional abuse, gaslighting victim"
+  },
+  {
+    "href": "is-someone-stalked",
+    "name": "someone is stalked",
+    "category": "abuse",
+    "supercategory": "violence",
+    "description": "Stalking is a pattern of unwanted and intrusive behavior that can cause fear and anxiety. This trigger can be distressing for survivors of stalking and those who have experienced harassment or threats.",
+    "keywords": "someone is stalked is someone stalked stalking stalking, harassment, obsession, surveillance, persecution, unwanted attention"
+  },
+  {
+    "href": "is-there-domestic-violence",
+    "name": "there's domestic violence",
+    "category": "abuse",
+    "supercategory": "violence",
+    "description": "This trigger encompasses a range of abusive behaviors within intimate relationships, including physical, emotional, sexual, and financial abuse. It can be triggering for survivors of domestic violence and those who have witnessed or experienced unhealthy relationships.",
+    "keywords": "there's domestic violence is there domestic violence domestic violence <a href='https://www.thehotline.org'>national domestic violence hotline</a> (1-800-799-7233) domestic violence, intimate partner violence, spousal abuse, partner abuse, relationship abuse"
+  },
+  {
+    "href": "does-a-woman-get-slapped",
+    "name": "a woman gets slapped",
+    "category": "assault",
+    "supercategory": "violence",
+    "description": "A female character is struck forcefully on the face by an open hand.",
+    "keywords": "a woman gets slapped does a woman get slapped women slapped <a href='https://www.thehotline.org'>national domestic violence hotline</a> (1-800-799-7233) slap, hit, female victim, physical assault, violence against women "
+  },
+  {
+    "href": "is-someone-beaten-up-by-a-bully",
+    "name": "someone is beaten up by a bully",
+    "category": "assault",
+    "supercategory": "violence",
+    "description": "A character is physically attacked and injured by another person who is aggressive and intimidating.",
+    "keywords": "someone is beaten up by a bully is someone beaten up by a bully beaten up by bully bullying, physical assault, beating, injury, violence "
+  },
+  {
+    "href": "is-someone-drugged",
+    "name": "someone is drugged",
+    "category": "assault",
+    "supercategory": "violence",
+    "description": "A character is unknowingly given a substance that alters their mental or physical state without their consent.",
+    "keywords": "someone is drugged is someone drugged druggings roofy, drugging, substance abuse, unconsciousness, non-consensual, poisoning"
+  },
+  {
+    "href": "is-someone-held-under-water",
+    "name": "someone is held under water",
+    "category": "assault",
+    "supercategory": "violence",
+    "description": "A character's head is forcibly submerged in water, preventing them from breathing.",
+    "keywords": "someone is held under water is someone held under water held under water drowning, suffocation, waterboarding, restraint, panic "
+  },
+  {
+    "href": "is-someone-restrained",
+    "name": "someone is restrained",
+    "category": "assault",
+    "supercategory": "violence",
+    "description": "A character is physically prevented from moving freely through the intentional use of force or physical barriers.",
+    "keywords": "someone is restrained is someone restrained restraints restraint, captivity, bound, tied up, immobilization "
+  },
+  {
+    "href": "is-someones-mouth-covered",
+    "name": "someone's mouth is covered",
+    "category": "assault",
+    "supercategory": "violence",
+    "description": "A character's mouth is blocked or covered, preventing them from speaking or breathing.",
+    "keywords": "someone's mouth is covered is someone's mouth covered mouth covering muffling handgagging mouthcovering gag tape rope gagged, muffled, silenced, restricted, suffocation "
+  },
+  {
+    "href": "are-there-9-11-depictions",
+    "name": "there are 9/11 depictions",
+    "category": "large-scale violence",
+    "supercategory": "violence",
+    "description": "Depictions of the September 11th terrorist attacks.",
+    "keywords": "there are 9/11 depictions are there 9/11 depictions 9/11 september 11 terrorism 911 9/11, terrorist attacks, historical trauma, tragedy, fear"
+  },
+  {
+    "href": "are-there-tsunamis",
+    "name": "there is a tsunami",
+    "category": "natural disasters",
+    "supercategory": "violence",
+    "description": "Tsunamis as a result of earthquakes or any other phenomenon that kill people/destroy houses. Showing graphic images of people and places being washed away can be very triggering for me due to past experiences and threats of tsunamis.",
+    "keywords": "there is a tsunami are there tsunamis tsunamis earthquake"
+  },
+  {
+    "href": "does-a-car-crash",
+    "name": "a car crashes",
+    "category": "vehicular",
+    "supercategory": "violence",
+    "description": "Depictions of a car accident.",
+    "keywords": "a car crashes does a car crash car crashes accident automobile vehicle car crash, accident, injury, death, danger"
+  },
+  {
+    "href": "does-a-car-honk-or-tires-screech",
+    "name": "a car honks or tires screech",
+    "category": "vehicular",
+    "supercategory": "violence",
+    "description": "Loud noises made by vehicles, which can be startling or irritating.",
+    "keywords": "a car honks or tires screech does a car honk or tires screech car honk / tire screech vehicle auto crash accident brakes car honk, tire screech, noise, startling, irritating"
+  },
+  {
+    "href": "does-a-plane-crash",
+    "name": "a plane crashes",
+    "category": "vehicular",
+    "supercategory": "violence",
+    "description": "Depictions of an airplane accident.",
+    "keywords": "a plane crashes does a plane crash planes crashing plane crash, aviation accident, injury, death, disaster"
+  },
+  {
+    "href": "is-someone-hit-by-a-car",
+    "name": "a person is hit by a car",
+    "category": "vehicular",
+    "supercategory": "violence",
+    "description": "Depictions of a person being struck by a vehicle.",
+    "keywords": "a person is hit by a car is someone hit by a car people getting hit by cars pedestrian accident, car accident, injury, death, danger"
+  },
+  {
+    "href": "does-someone-drown",
+    "name": "someone drowns",
+    "category": "violence",
+    "supercategory": "violence",
+    "description": "Depictions of a person being submerged in water and unable to breathe.",
+    "keywords": "someone drowns does someone drown drownings drowning, suffocation, water, death, danger"
+  },
+  {
+    "href": "is-there-a-nuclear-explosion",
+    "name": "there's a nuclear explosion",
+    "category": "violence",
+    "supercategory": "violence",
+    "description": "Depictions of a powerful explosion caused by nuclear energy.",
+    "keywords": "there's a nuclear explosion is there a nuclear explosion nuclear explosions nuclear explosion, atomic bomb, disaster, destruction, radiation"
+  },
+  {
+    "href": "is-there-blood-gore",
+    "name": "there's blood/gore",
+    "category": "violence",
+    "supercategory": "violence",
+    "description": "Depictions of blood, violence, and bodily fluids.",
+    "keywords": "there's blood/gore is there blood/gore blood or gore blood, gore, violence, graphic content, disturbing"
+  },
+  {
+    "href": "is-there-gun-violence",
+    "name": "there's gun violence",
+    "category": "violence",
+    "supercategory": "violence",
+    "description": "Depictions of violence involving firearms.",
+    "keywords": "there's gun violence is there gun violence gun violence firearm gun massacre attack school active shooter weapon shoot shooting gun violence, shooting, firearms, violence, danger"
+  }
+]

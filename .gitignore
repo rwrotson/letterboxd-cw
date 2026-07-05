@@ -209,5 +209,9 @@ __marimo__/
 # Project logs
 logs/
 
+# Local data & generated output
+/data/
+/output/
+
 # Misc
 .DS_Store
