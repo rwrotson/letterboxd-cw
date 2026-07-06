@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from letterboxd_cw.services.scrape_service import gather_film_stubs, scrape_list
+from letterboxd_cw.services.scrape import gather_film_stubs, scrape_list
 
 LIST_URL = "https://letterboxd.com/official/list/letterboxds-top-500-films/"
 

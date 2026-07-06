@@ -13,6 +13,8 @@ _FIELD_ALIASES = {
     "year": "year",
     "letterboxd uri": "letterboxd_uri",
     "letterboxd_uri": "letterboxd_uri",
+    "original name": "original_name",
+    "original_name": "original_name",
     "doesthedogdie_uri": "doesthedogdie_uri",
 }
 
@@ -40,11 +42,13 @@ def _coerce_year(value: object) -> int | None:
 
 def _record_from_dict(row: dict[str, object]) -> MovieRecord:
     data = _normalise_keys(row)
+    original = str(data.get("original_name") or "").strip()
     return MovieRecord(
         date=str(data.get("date") or ""),
         name=str(data.get("name") or "").strip(),
         year=_coerce_year(data.get("year")),
         letterboxd_uri=str(data.get("letterboxd_uri") or "").strip(),
+        original_name=original or None,
     )
 
 

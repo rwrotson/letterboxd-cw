@@ -23,6 +23,25 @@ def test_parse_media_triggers(fixture_text: Callable[[str], str]) -> None:
     assert child.motivation is not None and "dad left them" in child.motivation
 
 
+def test_parse_media_triggers_excludes_comment_author() -> None:
+    # The commenter's username is nested in a div.tools/span.author block inside
+    # commentText; it must not be concatenated onto the motivation.
+    html = (
+        '<div class="topicRowContainer">'
+        '<div class="name"><a href="/are-there-snakes">Are there snakes?</a></div>'
+        '<div class="yes"><div class="count">9</div></div>'
+        '<div class="no"><div class="count">0</div></div>'
+        '<div class="commentsContainer"><div class="comment"><div class="commentText">'
+        "<span>The snake is unharmed.</span>"
+        '<div class="tools"><span class="author"><span>bristlemouth</span></span></div>'
+        "</div></div></div>"
+        "</div>"
+    )
+    triggers = ddd.parse_media_triggers(html)
+    assert len(triggers) == 1
+    assert triggers[0].motivation == "The snake is unharmed."
+
+
 def test_parse_media_canonical(fixture_text: Callable[[str], str]) -> None:
     canonical = ddd.parse_media_canonical(fixture_text("ddd_media.html"))
     assert canonical == "https://www.doesthedogdie.com/media/1088466"
@@ -45,3 +64,36 @@ def test_media_url() -> None:
 
 def test_search_params() -> None:
     assert ddd.search_params("Marty Supreme") == {"q": "Marty Supreme"}
+
+
+def test_normalize_title_strips_punctuation() -> None:
+    # Colons and en-dashes make DDD's search return "No results found."
+    assert (
+        ddd.normalize_title("Mission: Impossible – The Final Reckoning")  # noqa: RUF001
+        == "Mission Impossible The Final Reckoning"
+    )
+
+
+def test_normalize_title_deletes_apostrophes() -> None:
+    # DDD indexes contractions without apostrophes: "Don't" -> "Dont".
+    assert ddd.normalize_title("Don't Look Now") == "Dont Look Now"
+    assert ddd.normalize_title("Who's Afraid of Virginia Woolf?") == "Whos Afraid of Virginia Woolf"
+    assert ddd.normalize_title("Don’t Look Now") == "Dont Look Now"  # noqa: RUF001
+
+
+def test_normalize_title_collapses_whitespace() -> None:
+    assert ddd.normalize_title("  A   B  ") == "A B"
+
+
+def test_normalize_title_preserves_non_latin() -> None:
+    assert ddd.normalize_title("Здесь был Юра") == "Здесь был Юра"
+
+
+def test_normalize_title_falls_back_when_only_punctuation() -> None:
+    assert ddd.normalize_title("!!!") == "!!!"
+
+
+def test_search_params_normalises() -> None:
+    assert ddd.search_params("Mission: Impossible – The Final Reckoning") == {  # noqa: RUF001
+        "q": "Mission Impossible The Final Reckoning"
+    }

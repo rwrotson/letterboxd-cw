@@ -40,6 +40,7 @@ def resolve_film(stub: lb.FilmStub, fetcher: Fetcher, date: str) -> MovieRecord:
         name=detail.name or stub.name,
         year=detail.year,
         letterboxd_uri=detail.letterboxd_uri or lb.film_url(stub.slug),
+        original_name=detail.original_name,
     )
 
 

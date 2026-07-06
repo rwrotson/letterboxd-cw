@@ -1,8 +1,24 @@
 """Pure filtering logic for analysed movies (no I/O)."""
 
 from dataclasses import dataclass, field
+from enum import StrEnum
 
 from letterboxd_cw.core.models import AnalysedMovie, TriggerStat
+
+
+class TriggerOutput(StrEnum):
+    """What to do with each movie's ``triggers`` map in the output.
+
+    - ``keep`` — emit every trigger unchanged.
+    - ``keep_relevant`` — keep only triggers selected by ``--tags`` (or, with
+      ``--tags-exclude``, all but the excluded ones). With neither option every
+      trigger is relevant, so this behaves like ``keep``.
+    - ``delete`` — drop all triggers, emitting an empty map.
+    """
+
+    keep = "keep"
+    keep_relevant = "keep_relevant"
+    delete = "delete"
 
 
 @dataclass
@@ -23,6 +39,7 @@ class FilterOptions:
     min_positive_percent: int = 51
     write_filtered: bool = False
     max_entries: int | None = None
+    trigger_output: TriggerOutput = TriggerOutput.keep_relevant
 
 
 @dataclass
@@ -34,18 +51,35 @@ class FilterOutcome:
     filtered: int = 0
 
 
-def _considered_triggers(movie: AnalysedMovie, options: FilterOptions) -> list[TriggerStat]:
+def _relevant_triggers(movie: AnalysedMovie, options: FilterOptions) -> dict[str, TriggerStat]:
+    """Subset of a movie's triggers selected by ``--tags`` / ``--tags-exclude``.
+
+    With neither option set every trigger is relevant, so the full map is returned.
+    """
     include_set = {t.lstrip("/") for t in options.tags} if options.tags else None
     exclude_set = {t.lstrip("/") for t in options.tags_exclude} if options.tags_exclude else None
-    considered: list[TriggerStat] = []
+    relevant: dict[str, TriggerStat] = {}
     for key, stat in movie.triggers.items():
         href = key.lstrip("/")
         if include_set is not None and href not in include_set:
             continue
         if exclude_set is not None and href in exclude_set:
             continue
-        considered.append(stat)
-    return considered
+        relevant[key] = stat
+    return relevant
+
+
+def _considered_triggers(movie: AnalysedMovie, options: FilterOptions) -> list[TriggerStat]:
+    return list(_relevant_triggers(movie, options).values())
+
+
+def _output_triggers(movie: AnalysedMovie, options: FilterOptions) -> dict[str, TriggerStat]:
+    """Select the ``triggers`` map to emit for *movie*, per ``options.trigger_output``."""
+    if options.trigger_output is TriggerOutput.keep:
+        return movie.triggers
+    if options.trigger_output is TriggerOutput.delete:
+        return {}
+    return _relevant_triggers(movie, options)
 
 
 def is_valid_trigger(stat: TriggerStat, options: FilterOptions) -> bool:
@@ -68,11 +102,14 @@ def filter_movies(movies: list[AnalysedMovie], options: FilterOptions) -> Filter
     for movie in movies:
         matches = movie_matches(movie, options)
         keep = matches if options.include else not matches
+        triggers = _output_triggers(movie, options)
         if keep:
             outcome.kept += 1
-            outcome.movies.append(movie.model_copy(update={"excluded": None}))
+            outcome.movies.append(movie.model_copy(update={"excluded": None, "triggers": triggers}))
         else:
             outcome.filtered += 1
             if options.write_filtered:
-                outcome.movies.append(movie.model_copy(update={"excluded": True}))
+                outcome.movies.append(
+                    movie.model_copy(update={"excluded": True, "triggers": triggers})
+                )
     return outcome

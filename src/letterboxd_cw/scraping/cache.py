@@ -8,7 +8,7 @@ import hashlib
 import time
 from pathlib import Path
 
-from letterboxd_cw.core.paths import cache_dir, ensure_dir
+from letterboxd_cw.core.paths import atomic_write_text, cache_dir
 
 
 def _key(url: str) -> str:
@@ -44,8 +44,7 @@ class ResponseCache:
         return path.read_text(encoding="utf-8")
 
     def set(self, url: str, body: str) -> None:
-        """Store *body* for *url*."""
+        """Store *body* for *url* (atomic write; safe under concurrent fetchers)."""
         if not self._enabled:
             return
-        ensure_dir(self._dir)
-        self._path(url).write_text(body, encoding="utf-8")
+        atomic_write_text(self._path(url), body)

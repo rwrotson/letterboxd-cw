@@ -2,8 +2,10 @@
 
 from pydantic import BaseModel, ConfigDict, Field
 
-# CSV column headers used by Letterboxd's native list export.
-CSV_HEADERS = ("Date", "Name", "Year", "Letterboxd URI")
+# CSV column headers used by Letterboxd's native list export, plus the
+# ``Original Name`` column we add so foreign-language titles survive a
+# ``scrape -> CSV -> analyse`` round-trip.
+CSV_HEADERS = ("Date", "Name", "Year", "Letterboxd URI", "Original Name")
 
 
 class MovieRecord(BaseModel):
@@ -15,6 +17,7 @@ class MovieRecord(BaseModel):
     name: str
     year: int | None = None
     letterboxd_uri: str = ""
+    original_name: str | None = None
 
     def to_csv_row(self) -> dict[str, str]:
         """Serialise to a dict keyed by Letterboxd's CSV headers."""
@@ -23,6 +26,7 @@ class MovieRecord(BaseModel):
             "Name": self.name,
             "Year": "" if self.year is None else str(self.year),
             "Letterboxd URI": self.letterboxd_uri,
+            "Original Name": self.original_name or "",
         }
 
 

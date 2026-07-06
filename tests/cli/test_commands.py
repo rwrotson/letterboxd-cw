@@ -120,6 +120,108 @@ def test_filter_include(tmp_path: Path) -> None:
     assert [m["name"] for m in data] == ["Has warning"]
 
 
+def test_filter_auto_name_replaces_prior_suffix(tmp_path: Path) -> None:
+    # An input whose stem already carries a scrape epoch + analysed tag/epoch must
+    # collapse back to the base slug, not accumulate another suffix.
+    source = _analysed_file(tmp_path / "watchlist-owner-1783333765-analysed-1783337157.json")
+    result = runner.invoke(
+        app,
+        ["filter", str(source), "--tags", "dog", "--output-path", str(tmp_path)],
+    )
+
+    assert result.exit_code == 0
+
+    outputs = [p.name for p in tmp_path.glob("*-filtered-*.json")]
+    assert len(outputs) == 1
+    name = outputs[0]
+    assert name.startswith("watchlist-owner-filtered-")
+    assert "analysed" not in name
+    assert "1783333765" not in name and "1783337157" not in name
+
+
+def test_filter_triggers_delete(tmp_path: Path) -> None:
+    source = _analysed_file(tmp_path / "a.json")
+    result = runner.invoke(
+        app,
+        [
+            "filter",
+            str(source),
+            "--tags",
+            "dog",
+            "--triggers",
+            "delete",
+            "--output-path",
+            str(tmp_path),
+            "--output-name",
+            "f",
+        ],
+    )
+
+    assert result.exit_code == 0
+
+    data = json.loads((tmp_path / "f.json").read_text(encoding="utf-8"))
+    assert [m["name"] for m in data] == ["Has warning"]
+    assert all(m["triggers"] == {} for m in data)
+
+
+def test_filter_stray_tag_args_give_hint(tmp_path: Path) -> None:
+    # `--tags a b c` (unquoted spaces) leaves b, c as stray positionals; the
+    # command should fail with a hint toward the comma-separated form.
+    source = _analysed_file(tmp_path / "a.json")
+    result = runner.invoke(app, ["filter", str(source), "--tags", "dog", "cat", "bird"])
+
+    assert result.exit_code != 0
+    assert "comma-separate" in result.output
+    assert "cat" in result.output and "bird" in result.output
+
+
+def test_filter_tags_comma_separated(tmp_path: Path) -> None:
+    source = _analysed_file(tmp_path / "a.json")
+    result = runner.invoke(
+        app,
+        [
+            "filter",
+            str(source),
+            "--tags",
+            "dog,cat",
+            "--output-path",
+            str(tmp_path),
+            "--output-name",
+            "f",
+        ],
+    )
+
+    assert result.exit_code == 0
+    data = json.loads((tmp_path / "f.json").read_text(encoding="utf-8"))
+    assert [m["name"] for m in data] == ["Has warning"]
+
+
+def test_filter_csv_output_omits_triggers(tmp_path: Path) -> None:
+    source = _analysed_file(tmp_path / "a.json")
+    result = runner.invoke(
+        app,
+        [
+            "filter",
+            str(source),
+            "--tags",
+            "dog",
+            "--csv",
+            "--output-path",
+            str(tmp_path),
+            "--output-name",
+            "f",
+        ],
+    )
+
+    assert result.exit_code == 0
+
+    content = (tmp_path / "f.csv").read_text(encoding="utf-8")
+    assert "Date,Name,Year,Letterboxd URI,Original Name" in content
+    assert "Has warning" in content
+    assert "triggers" not in content
+    assert not (tmp_path / "f.json").exists()
+
+
 def test_filter_soft_marks_excluded(tmp_path: Path) -> None:
     source = _analysed_file(tmp_path / "a.json")
     result = runner.invoke(

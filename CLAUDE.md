@@ -102,13 +102,19 @@ from letterboxd_cw.utils.console import get_console
 src/letterboxd_cw/cli/app.py          — Root Typer app; registers top-level commands + global options
 src/letterboxd_cw/cli/callbacks/      — Eager option callbacks that print metadata and exit
 src/letterboxd_cw/cli/commands/       — One module per command (triggers, scrape, analyse, filter)
-src/letterboxd_cw/cli/_common.py      — make_fetcher() + stderr progress console helpers
+src/letterboxd_cw/cli/_common.py      — make_fetcher(), is_url(), cached stderr progress console
 ```
 
 Each command is a plain function (e.g. `scrape_command`) registered on the root app via
 `app.command(name="scrape")(scrape_command)`. Command modules are thin: they parse options,
 build a fetcher, call a service, and write output. The root callback (`app.py`) sets
 `ctx.obj["output_format"]` and adjusts the root logger level when `--verbose` is passed.
+
+Commands emit their stdout summary through `utils.output.render_output(summary, fmt, text_render=…)`
+— it prints JSON when `-f json` is set, otherwise runs the Rich `text_render` callback. The `filter`
+command is registered with `context_settings={"allow_extra_args": True}` so it can turn a stray
+`--tags a b c` (space-separated) into a helpful "comma-separate them" hint instead of Click's opaque
+error.
 
 To add a command: create `src/letterboxd_cw/cli/commands/<name>.py` with a `<name>_command`
 function, export it from `commands/__init__.py`, and register it in `app.py`. **Do not** name the
@@ -120,13 +126,17 @@ function the same as its module (it shadows the submodule for `monkeypatch`/impo
   (default, thread-local sessions, retries, proxy rotation, challenge detection), `PlaywrightFetcher`
   (optional fallback), `AutoFetcher` (escalates on Cloudflare block). `cache.py` is an on-disk
   response cache. `letterboxd.py` / `doesthedogdie.py` are **pure** `(html) -> models` parsers.
-- `services/` — orchestration: `scrape_service`, `analyse_service`, `filter_service` (pure),
-  `triggers_service`. Concurrency via `utils/concurrency.map_concurrent`.
+- `services/` — orchestration: `scrape.py`, `analyse.py` (also `scrape_and_analyse()`), `filter.py`
+  (pure), `triggers.py`. Concurrency via `utils/concurrency.map_concurrent`.
 - `io/` — `readers.py` (CSV/JSON → models, tolerant of extra columns) and `writers.py` (CSV/JSON
-  output, naming, file splitting).
+  output, naming, file splitting). File writes go through `core.paths.atomic_write_text`
+  (temp file + `os.replace`) so concurrent cache writes and interrupted runs never corrupt a file.
 - `core/` — `models.py` (Pydantic), `settings.py` (`FetcherConfig`, `PathsConfig`), `paths.py`.
-- `config/triggers.json` — the trigger taxonomy (read by `triggers`/`analyse`), created and
-  refreshed by `triggers update`. Categories and supercategories are stored **lowercase**.
+- **Trigger taxonomy** — a snapshot ships in the package at `src/letterboxd_cw/data/triggers.json`
+  (read-only fallback, so `triggers`/`analyse` work on a fresh install). `triggers update` scrapes
+  the live site and writes to the user config dir (`config_triggers_path()`, under `platformdirs`);
+  `resolve_triggers_path()` prefers that user copy, else the bundled file. Categories and
+  supercategories are stored **lowercase**.
 
 ### Configuration via Environment Variables
 

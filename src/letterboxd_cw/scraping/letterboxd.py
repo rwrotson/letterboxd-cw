@@ -27,6 +27,7 @@ class FilmDetail(NamedTuple):
     name: str | None
     year: int | None
     letterboxd_uri: str | None
+    original_name: str | None = None
 
 
 def normalise_list_url(url: str) -> str:
@@ -112,6 +113,16 @@ def parse_film_page(html: str) -> FilmDetail:
         elif content:
             name = content
 
+    # Foreign-language films expose their original title here; it is absent for
+    # English-language films. DDD often indexes such films only under the
+    # original title, so this becomes a search fallback in ``analyse``.
+    original_name: str | None = None
+    orig_node = tree.css_first("h2.originalname")
+    if orig_node is not None:
+        original = orig_node.text(strip=True)
+        if original and original != name:
+            original_name = original
+
     boxd_match = _BOXD_RE.search(html)
     uri = f"https://{boxd_match.group(0)}" if boxd_match else None
-    return FilmDetail(name=name, year=year, letterboxd_uri=uri)
+    return FilmDetail(name=name, year=year, letterboxd_uri=uri, original_name=original_name)

@@ -4,39 +4,40 @@ from pathlib import Path
 from typing import Annotated
 
 import structlog
-import typer
 from rich.progress import BarColumn, MofNCompleteColumn, Progress, SpinnerColumn, TextColumn
 from typer import Argument, Context, Option
 
-from letterboxd_cw.cli._common import make_fetcher, progress_console
+from letterboxd_cw.cli._common import is_url, make_fetcher, progress_console
 from letterboxd_cw.core.models import MovieRecord
 from letterboxd_cw.core.paths import output_dir
 from letterboxd_cw.core.settings import FetchEngine, get_fetcher_config
 from letterboxd_cw.io.readers import read_movie_records
-from letterboxd_cw.io.writers import build_output_path, epoch, write_analysed_movies
+from letterboxd_cw.io.writers import (
+    base_output_name,
+    build_output_path,
+    epoch,
+    write_analysed_movies,
+)
+from letterboxd_cw.scraping.fetcher import Fetcher
 from letterboxd_cw.scraping.letterboxd import list_slug_from_url
-from letterboxd_cw.services import triggers_service as ts
-from letterboxd_cw.services.analyse_service import analyse_movies
-from letterboxd_cw.services.scrape_service import scrape_list
+from letterboxd_cw.services import triggers as ts
+from letterboxd_cw.services.analyse import analyse_movies
+from letterboxd_cw.services.scrape import scrape_list
 from letterboxd_cw.utils.console import get_console
-from letterboxd_cw.utils.output import OutputFormat, echo_json
+from letterboxd_cw.utils.output import OutputFormat, render_output
 
 console = get_console()
 log = structlog.get_logger()
 
 
-def _is_url(value: str) -> bool:
-    return value.startswith(("http://", "https://"))
-
-
 def _load_records(
     path_or_url: str,
-    fetcher: object,
+    fetcher: Fetcher,
     concurrency: int,
 ) -> tuple[list[MovieRecord], str]:
     """Return (records, source stem) from either a file path or a list URL."""
-    if _is_url(path_or_url):
-        records = scrape_list(path_or_url, fetcher, concurrency=concurrency)  # type: ignore[arg-type]
+    if is_url(path_or_url):
+        records = scrape_list(path_or_url, fetcher, concurrency=concurrency)
         return records, list_slug_from_url(path_or_url)
     path = Path(path_or_url)
     return read_movie_records(path), path.stem
@@ -80,7 +81,7 @@ def analyse_command(
             task = progress.add_task("Analysing movies", total=len(records))
             analysed = analyse_movies(
                 records,
-                fetcher,  # type: ignore[arg-type]
+                fetcher,
                 category_map,
                 concurrency=concurrency,
                 on_progress=lambda: progress.advance(task),
@@ -88,16 +89,17 @@ def analyse_command(
     finally:
         fetcher.close()
 
-    name = output_name or f"{stem}-analysed-{epoch()}"
+    name = output_name or f"{base_output_name(stem)}-analysed-{epoch()}"
     path = build_output_path(directory, name, "json")
     write_analysed_movies(analysed, path)
 
     with_triggers = sum(1 for m in analysed if m.triggers)
-    if fmt == OutputFormat.json:
-        echo_json({"movies": len(analysed), "with_triggers": with_triggers, "output": str(path)})
-    else:
-        console.print(
+    summary = {"movies": len(analysed), "with_triggers": with_triggers, "output": str(path)}
+    render_output(
+        summary,
+        fmt,
+        text_render=lambda: console.print(
             f"[info]Analysed {len(analysed)} movies[/info] "
             f"({with_triggers} with triggers) -> {path}"
-        )
-    raise typer.Exit(0)
+        ),
+    )

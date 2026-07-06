@@ -19,7 +19,9 @@ app = Typer(no_args_is_help=True)
 app.command(name="triggers")(triggers_command)
 app.command(name="scrape")(scrape_command)
 app.command(name="analyse")(analyse_command)
-app.command(name="filter")(filter_command)
+# allow_extra_args lets the filter command catch stray positional tags (from
+# `--tags a b c` instead of `--tags a,b,c`) and print a targeted hint.
+app.command(name="filter", context_settings={"allow_extra_args": True})(filter_command)
 
 app.add_typer(completion_app, name="completion")
 

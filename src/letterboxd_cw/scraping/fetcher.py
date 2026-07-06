@@ -30,7 +30,16 @@ _RETRY_STATUS = frozenset({403, 429, 500, 502, 503, 504})
 
 
 class FetchError(RuntimeError):
-    """Raised when a URL cannot be fetched after all retries."""
+    """Raised when a URL cannot be fetched after all retries.
+
+    ``challenge`` is True only when the failure looked like a Cloudflare block
+    (worth escalating to a browser); it is False for transport errors such as
+    proxy timeouts, where a browser fallback cannot help.
+    """
+
+    def __init__(self, message: str, *, challenge: bool = False) -> None:
+        super().__init__(message)
+        self.challenge = challenge
 
 
 def _looks_like_challenge(status: int, body: str) -> bool:
@@ -60,20 +69,25 @@ class Fetcher(Protocol):
 
 
 class _RateLimiter:
-    """Spaces request starts by at least ``min_delay`` seconds, across threads."""
+    """Spaces each worker's request starts by at least ``min_delay`` seconds.
+
+    Throttling is *per-thread* (thread-local state, no shared lock): every worker
+    self-limits independently, so aggregate throughput scales with the pool size
+    (~``concurrency / min_delay`` requests per second) rather than being pinned to
+    a single global rate.
+    """
 
     def __init__(self, min_delay: float) -> None:
         self._min_delay = min_delay
-        self._lock = threading.Lock()
-        self._next_allowed = 0.0
+        self._local = threading.local()
 
     def wait(self) -> None:
         if self._min_delay <= 0:
             return
-        with self._lock:
-            now = time.monotonic()
-            sleep_for = max(0.0, self._next_allowed - now)
-            self._next_allowed = max(now, self._next_allowed) + self._min_delay
+        next_allowed: float = getattr(self._local, "next_allowed", 0.0)
+        now = time.monotonic()
+        sleep_for = max(0.0, next_allowed - now)
+        self._local.next_allowed = max(now, next_allowed) + self._min_delay
         if sleep_for:
             time.sleep(sleep_for)
 
@@ -121,6 +135,7 @@ class CurlCffiFetcher:
             request_headers.setdefault("User-Agent", self._config.user_agent)
 
         last_error: str = "unknown error"
+        last_was_challenge = False
         for attempt in range(1, self._config.max_retries + 1):
             self._limiter.wait()
             proxy = self._next_proxy()
@@ -135,22 +150,26 @@ class CurlCffiFetcher:
                 )
             except Exception as exc:  # noqa: BLE001 - normalise transport errors
                 last_error = f"{type(exc).__name__}: {exc}"
+                last_was_challenge = False
                 log.debug("fetch.error", url=url, attempt=attempt, error=last_error)
-                time.sleep(min(2**attempt, 10))
+                if attempt < self._config.max_retries:
+                    time.sleep(min(2**attempt, 10))
                 continue
 
             body = response.text
             if _looks_like_challenge(response.status_code, body):
                 last_error = f"HTTP {response.status_code} (challenge/blocked)"
+                last_was_challenge = True
                 log.debug("fetch.challenge", url=url, attempt=attempt, status=response.status_code)
-                time.sleep(min(2**attempt, 10))
+                if attempt < self._config.max_retries:
+                    time.sleep(min(2**attempt, 10))
                 continue
 
             if params is None:
                 self._cache.set(url, body)
             return body
 
-        raise FetchError(f"Failed to fetch {url}: {last_error}")
+        raise FetchError(f"Failed to fetch {url}: {last_error}", challenge=last_was_challenge)
 
     def close(self) -> None:
         session = getattr(self._local, "session", None)
@@ -181,7 +200,14 @@ class PlaywrightFetcher:
             )
             raise FetchError(msg) from exc
         self._playwright = sync_playwright().start()
-        self._browser = self._playwright.chromium.launch(headless=True)
+        try:
+            self._browser = self._playwright.chromium.launch(headless=True)
+        except Exception as exc:  # surface a clear install hint
+            msg = (
+                "Playwright's Chromium is not installed. Run `uv run playwright install "
+                "chromium` to enable the browser fallback engine."
+            )
+            raise FetchError(msg) from exc
         return self._browser
 
     def get(
@@ -248,7 +274,12 @@ class AutoFetcher:
     ) -> str:
         try:
             return self._primary.get(url, headers=headers, params=params)
-        except FetchError:
+        except FetchError as err:
+            # Only a Cloudflare challenge is worth escalating to a browser; a
+            # transport error (e.g. a dead/unreachable proxy) would just fail
+            # again, so surface the real error instead.
+            if not err.challenge:
+                raise
             log.info("fetch.escalate_to_playwright", url=url)
             if self._fallback is None:
                 self._fallback = PlaywrightFetcher(self._config, self._cache)

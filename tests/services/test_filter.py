@@ -1,8 +1,9 @@
 import pytest
 
 from letterboxd_cw.core.models import AnalysedMovie, TriggerStat
-from letterboxd_cw.services.filter_service import (
+from letterboxd_cw.services.filter import (
     FilterOptions,
+    TriggerOutput,
     filter_movies,
     is_valid_trigger,
     movie_matches,
@@ -67,6 +68,60 @@ def test_filter_soft_keeps_filtered_marked() -> None:
     outcome = filter_movies(movies, FilterOptions(write_filtered=True))
     names_flags = [(m.name, m.excluded) for m in outcome.movies]
     assert names_flags == [("A", None), ("B", True)]
+
+
+def test_trigger_output_default_is_keep_relevant() -> None:
+    assert FilterOptions().trigger_output is TriggerOutput.keep_relevant
+
+
+def test_filter_triggers_keep_retains_all() -> None:
+    movies = [_movie("A", dog=(30, 5), cat=(30, 5))]
+    outcome = filter_movies(movies, FilterOptions(tags=["dog"], trigger_output=TriggerOutput.keep))
+    assert set(outcome.movies[0].triggers) == {"/dog", "/cat"}
+
+
+def test_filter_triggers_keep_relevant_uses_tags() -> None:
+    movies = [_movie("A", dog=(30, 5), cat=(30, 5))]
+    outcome = filter_movies(
+        movies, FilterOptions(tags=["dog"], trigger_output=TriggerOutput.keep_relevant)
+    )
+    assert set(outcome.movies[0].triggers) == {"/dog"}
+
+
+def test_filter_triggers_keep_relevant_uses_tags_exclude() -> None:
+    movies = [_movie("A", dog=(30, 5), cat=(30, 5))]
+    outcome = filter_movies(
+        movies,
+        FilterOptions(tags_exclude=["dog"], trigger_output=TriggerOutput.keep_relevant),
+    )
+    assert set(outcome.movies[0].triggers) == {"/cat"}
+
+
+def test_filter_triggers_keep_relevant_without_tags_keeps_all() -> None:
+    movies = [_movie("A", dog=(30, 5), cat=(30, 5))]
+    outcome = filter_movies(movies, FilterOptions(trigger_output=TriggerOutput.keep_relevant))
+    assert set(outcome.movies[0].triggers) == {"/dog", "/cat"}
+
+
+def test_filter_triggers_delete_empties_map() -> None:
+    movies = [_movie("A", dog=(30, 5), cat=(30, 5))]
+    outcome = filter_movies(movies, FilterOptions(trigger_output=TriggerOutput.delete))
+    assert outcome.movies[0].triggers == {}
+
+
+def test_filter_triggers_trim_applies_to_filtered_out() -> None:
+    # Excluded movies emitted via write_filtered are trimmed the same way.
+    movies = [_movie("A", dog=(1, 1), cat=(30, 5))]
+    outcome = filter_movies(
+        movies,
+        FilterOptions(
+            tags=["dog"], write_filtered=True, trigger_output=TriggerOutput.keep_relevant
+        ),
+    )
+    assert outcome.filtered == 1
+    excluded = outcome.movies[0]
+    assert excluded.excluded is True
+    assert set(excluded.triggers) == {"/dog"}
 
 
 @pytest.mark.parametrize("include", [True, False])

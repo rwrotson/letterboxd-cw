@@ -3,13 +3,12 @@
 from typing import Annotated, Any
 
 import structlog
-import typer
 from typer import Argument, Context
 
 from letterboxd_cw.cli._common import make_fetcher
-from letterboxd_cw.services import triggers_service as ts
+from letterboxd_cw.services import triggers as ts
 from letterboxd_cw.utils.console import get_console
-from letterboxd_cw.utils.output import OutputFormat, echo_json
+from letterboxd_cw.utils.output import OutputFormat, render_output
 
 console = get_console()
 log = structlog.get_logger()
@@ -49,10 +48,11 @@ def _run_update(fmt: OutputFormat) -> None:
     finally:
         fetcher.close()
     path = ts.config_triggers_path()
-    if fmt == OutputFormat.json:
-        echo_json({"updated": len(defs), "path": str(path)})
-    else:
-        console.print(f"[info]Updated {len(defs)} triggers[/info] -> {path}")
+    render_output(
+        {"updated": len(defs), "path": str(path)},
+        fmt,
+        text_render=lambda: console.print(f"[info]Updated {len(defs)} triggers[/info] -> {path}"),
+    )
 
 
 def triggers_command(
@@ -79,8 +79,4 @@ def triggers_command(
     else:
         result = ts.TaxonomyQueryResult(groups=ts.group_taxonomy(defs), descriptions=[], unknown=[])
 
-    if fmt == OutputFormat.json:
-        echo_json(_to_json(result))
-    else:
-        _render_text(result)
-    raise typer.Exit(0)
+    render_output(_to_json(result), fmt, text_render=lambda: _render_text(result))

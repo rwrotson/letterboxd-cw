@@ -32,6 +32,18 @@ def test_read_json_snake_case(tmp_path: Path) -> None:
     assert records[0].year == 1999
 
 
+def test_read_csv_original_name(tmp_path: Path) -> None:
+    path = tmp_path / "list.csv"
+    path.write_text(
+        "Name,Year,Original Name\nYura Was Here,2025,Здесь был Юра\nMarty Supreme,2025,\n",
+        encoding="utf-8",
+    )
+    records = read_movie_records(path)
+
+    assert records[0].original_name == "Здесь был Юра"
+    assert records[1].original_name is None
+
+
 def test_read_csv_bad_year_becomes_none(tmp_path: Path) -> None:
     path = tmp_path / "list.csv"
     path.write_text("Name,Year\nFilm,unknown\n", encoding="utf-8")

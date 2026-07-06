@@ -20,8 +20,9 @@ what `analyse` uses to resolve a movie title+year to a `/media/{id}` page — no
 - **Letterboxd film page** — `meta[property="og:title"]` gives `"Name (Year)"`, and a `boxd.it/…`
   short link is present. Year and the short URI only exist here, so scraping fetches one film page
   per film (concurrent + cached).
-- **DDD media page** — `div.topicRow` → trigger name/href, `div.yes/.no div.count` → vote counts,
-  `.commentsContainer .comment .commentText` → the top comment used as `motivation`.
+- **DDD media page** — `div.topicRowContainer` → trigger name/href, `div.yes/.no div.count` → vote
+  counts, `.commentsContainer .comment .commentText` → the top comment used as `motivation` (the
+  nested `div.tools`/`span.author` block is stripped so the commenter's username isn't appended).
 - **DDD triggers page** — `div.tr-superCategoryGroup` (`.tr-superCategoryName`) → `h3` category →
   `div.topicSearchResult` (name, `data-haystack` = keywords, `.description`, `a.tr-browseLink`).
 
@@ -29,10 +30,11 @@ Parsers are pure `(html) -> models` functions, unit-tested against fixtures in `
 
 ## Caching and politeness
 
-Every fetched URL is cached on disk (`LETTERBOXD_CW_CACHE_*`), so large scrapes are cheap to re-run
-and resume after interruption. Requests are throttled by `LETTERBOXD_CW_FETCH_MIN_DELAY` and spread
-across `LETTERBOXD_CW_FETCH_CONCURRENCY` workers. Proxies can be supplied via
-`LETTERBOXD_CW_FETCH_PROXY` (comma-separated) or `LETTERBOXD_CW_FETCH_PROXY_FILE` for rotation.
+Every fetched URL is cached on disk (`LETTERBOXD_CW_CACHE_*`) with atomic writes, so large scrapes
+are cheap to re-run and resume after interruption. Each of the `LETTERBOXD_CW_FETCH_CONCURRENCY`
+workers throttles itself independently by `LETTERBOXD_CW_FETCH_MIN_DELAY` (per-worker, so aggregate
+throughput scales with the pool size). Proxies can be supplied via `LETTERBOXD_CW_FETCH_PROXY`
+(comma-separated) or `LETTERBOXD_CW_FETCH_PROXY_FILE` for rotation.
 
 ## Runtime metadata
 

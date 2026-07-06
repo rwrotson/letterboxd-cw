@@ -4,20 +4,10 @@ from enum import StrEnum
 from functools import cache
 from pathlib import Path
 
-from platformdirs import user_cache_path
+from platformdirs import user_cache_path, user_config_path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 APP_NAME = "letterboxd-cw"
-
-
-class Settings(BaseSettings):
-    """Top-level application settings placeholder."""
-
-    model_config = SettingsConfigDict(
-        env_prefix="LETTERBOXD_CW_",
-        env_file=".env",
-        extra="ignore",
-    )
 
 
 class FetchEngine(StrEnum):
@@ -48,17 +38,21 @@ class FetcherConfig(BaseSettings):
     user_agent: str | None = None
 
     def proxies(self) -> list[str]:
-        """Return the list of proxy URLs from ``proxy`` and/or ``proxy_file``."""
-        proxies: list[str] = []
+        """Return normalised proxy URLs from ``proxy`` and/or ``proxy_file``.
+
+        A proxy given without a scheme (e.g. ``user:pass@host:port``) is prefixed
+        with ``http://`` so it is usable by curl_cffi and Playwright.
+        """
+        raw: list[str] = []
         if self.proxy:
-            proxies.extend(p.strip() for p in self.proxy.split(",") if p.strip())
+            raw.extend(p.strip() for p in self.proxy.split(",") if p.strip())
         if self.proxy_file and self.proxy_file.exists():
-            proxies.extend(
+            raw.extend(
                 line.strip()
                 for line in self.proxy_file.read_text(encoding="utf-8").splitlines()
                 if line.strip() and not line.startswith("#")
             )
-        return proxies
+        return [p if "://" in p else f"http://{p}" for p in raw]
 
 
 class PathsConfig(BaseSettings):
@@ -70,7 +64,7 @@ class PathsConfig(BaseSettings):
         extra="ignore",
     )
 
-    config_dir: Path = Path("config")
+    config_dir: Path = user_config_path(APP_NAME)
     output_dir: Path = Path("output")
     cache_dir: Path = user_cache_path(APP_NAME)
     cache_enabled: bool = True

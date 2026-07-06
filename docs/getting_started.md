@@ -35,9 +35,13 @@ uv run letterboxd-cw scrape \
 # 2. Annotate each movie with DoesTheDogDie triggers
 uv run letterboxd-cw analyse ./output/top-500.csv
 
-# 3. Keep only movies WITHOUT a confirmed on-screen dog death
+# 3. Keep only movies WITHOUT confirmed animal abuse
 uv run letterboxd-cw filter ./output/top-500-analysed-*.json \
-  --tags does-the-dog-die --exclude
+  --tags are-animals-abused --exclude
+
+# Consider several triggers at once (comma-separated — no spaces)
+uv run letterboxd-cw filter ./output/top-500-analysed-*.json \
+  --tags are-animals-abused,is-there-dog-fighting --min-valuations 2
 
 # Browse the trigger taxonomy at any time
 uv run letterboxd-cw triggers animals
@@ -119,6 +123,10 @@ Behaviour is configured via environment variables or a `.env` file (copy `.env.e
 | `LETTERBOXD_CW_CONSOLE_*` | Rich console (theme, colors, width) |
 | `LETTERBOXD_CW_LOG_*` | Log level, file path, rotation, JSON format |
 | `LETTERBOXD_CW_CONFIG_DIR` / `_OUTPUT_DIR` / `_CACHE_*` | Paths and caching |
+
+`CONFIG_DIR` and `CACHE_DIR` default to per-user `platformdirs` locations (so the CLI works from any
+directory); `OUTPUT_DIR` defaults to `./output` in the current directory. A trigger-taxonomy snapshot
+is bundled in the package, so no `triggers update` is required before first use.
 
 ```env
 LETTERBOXD_CW_FETCH_ENGINE=curl_cffi

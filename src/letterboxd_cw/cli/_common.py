@@ -1,10 +1,17 @@
 """Shared helpers for CLI commands (fetcher construction, progress console)."""
 
+from functools import cache
+
 from rich.console import Console
 
 from letterboxd_cw.core.settings import FetchEngine, get_fetcher_config, get_paths_config
 from letterboxd_cw.scraping.cache import ResponseCache
 from letterboxd_cw.scraping.fetcher import Fetcher, build_fetcher
+
+
+def is_url(value: str) -> bool:
+    """Whether *value* is an HTTP(S) URL (rather than a filesystem path)."""
+    return value.startswith(("http://", "https://"))
 
 
 def make_fetcher(
@@ -27,6 +34,7 @@ def make_fetcher(
     return build_fetcher(config, cache)
 
 
+@cache
 def progress_console() -> Console:
-    """Return a stderr console so progress bars never pollute stdout/JSON output."""
+    """Return a cached stderr console so progress bars never pollute stdout/JSON output."""
     return Console(stderr=True)

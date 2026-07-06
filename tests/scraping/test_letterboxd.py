@@ -23,6 +23,12 @@ def test_parse_film_page(fixture_text: Callable[[str], str]) -> None:
     assert detail.name == "Harakiri"
     assert detail.year == 1962
     assert detail.letterboxd_uri == "https://boxd.it/1NTU"
+    assert detail.original_name == "切腹"
+
+
+def test_parse_film_page_without_original_name() -> None:
+    detail = lb.parse_film_page('<meta property="og:title" content="Some Film (2020)">')
+    assert detail.original_name is None
 
 
 def test_list_page_url() -> None:

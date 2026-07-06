@@ -17,10 +17,10 @@ Auto-generated from source docstrings. Each page corresponds to a module in `src
 | `letterboxd_cw.scraping.cache` | On-disk response cache |
 | `letterboxd_cw.scraping.letterboxd` | Letterboxd list/film parsers |
 | `letterboxd_cw.scraping.doesthedogdie` | DDD search/media/taxonomy parsers |
-| `letterboxd_cw.services.scrape_service` | Scrape orchestration |
-| `letterboxd_cw.services.analyse_service` | Analyse orchestration + matching |
-| `letterboxd_cw.services.filter_service` | Pure filtering logic |
-| `letterboxd_cw.services.triggers_service` | Taxonomy load/group/query/update |
+| `letterboxd_cw.services.scrape` | Scrape orchestration |
+| `letterboxd_cw.services.analyse` | Analyse orchestration + matching |
+| `letterboxd_cw.services.filter` | Pure filtering logic |
+| `letterboxd_cw.services.triggers` | Taxonomy load/group/query/update |
 | `letterboxd_cw.io.readers` | CSV/JSON readers |
 | `letterboxd_cw.io.writers` | CSV/JSON writers, naming, splitting |
 | `letterboxd_cw.utils.concurrency` | Order-preserving concurrent map |

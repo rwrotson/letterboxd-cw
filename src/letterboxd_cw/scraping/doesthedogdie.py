@@ -3,7 +3,7 @@
 import re
 from typing import NamedTuple
 
-from selectolax.parser import HTMLParser
+from selectolax.parser import HTMLParser, Node
 
 from letterboxd_cw.core.models import TriggerDef
 
@@ -17,6 +17,13 @@ SEARCH_HEADERS = {"X-Requested-With": "XMLHttpRequest", "Referer": f"{BASE_URL}/
 
 _YEAR_RE = re.compile(r"(\d{4})")
 _DIGITS_RE = re.compile(r"\d+")
+# Apostrophes are deleted (``Who's`` -> ``Whos``) rather than spaced, because
+# DDD indexes contractions without them; every other punctuation mark becomes a
+# space (``Mission: Impossible`` -> ``Mission Impossible``).
+# straight ', left/right single quotes, modifier-letter apostrophe
+_APOSTROPHE_RE = re.compile("['\u2018\u2019\u02bc]")
+_PUNCT_RE = re.compile(r"[^\w\s]", re.UNICODE)
+_WS_RE = re.compile(r"\s+")
 
 
 def media_url(media_id: str | int) -> str:
@@ -24,9 +31,25 @@ def media_url(media_id: str | int) -> str:
     return f"{BASE_URL}/media/{media_id}"
 
 
+def normalize_title(text: str) -> str:
+    r"""Normalise a title for DDD search/matching.
+
+    DDD's search rejects punctuation-heavy queries (``:``, en-dashes) and returns
+    "No results found." for titles it would otherwise match. Apostrophes are
+    deleted (``Don't`` -> ``Dont``) to match DDD's indexing, and every other
+    punctuation mark becomes a space, while letters/digits in any script are kept
+    (Unicode ``\\w`` keeps Cyrillic, accented Latin, etc.). Falls back to the
+    stripped original when normalisation would leave nothing.
+    """
+    without_apostrophes = _APOSTROPHE_RE.sub("", text)
+    stripped = _PUNCT_RE.sub(" ", without_apostrophes)
+    result = _WS_RE.sub(" ", stripped).strip()
+    return result or text.strip()
+
+
 def search_params(query: str) -> dict[str, str]:
     """Query params for the anonymous search endpoint."""
-    return {"q": query}
+    return {"q": normalize_title(query)}
 
 
 class SearchResult(NamedTuple):
@@ -93,6 +116,22 @@ def parse_media_canonical(html: str) -> str | None:
     return canonical.attributes.get("href") if canonical else None
 
 
+def _comment_text(comment_node: Node | None) -> str | None:
+    """Extract a comment body, dropping the trailing author/tools block.
+
+    On a media page the comment's ``div.commentText`` nests the poster's username
+    inside a ``div.tools > span.author`` sibling of the body text; taking the raw
+    text would concatenate it (e.g. ``...unharmed.bristlemouth``). Removing the
+    tools subtree first keeps only the comment itself.
+    """
+    if comment_node is None:
+        return None
+    tools = comment_node.css_first("div.tools")
+    if tools is not None:
+        tools.decompose()
+    return comment_node.text(strip=True) or None
+
+
 def parse_media_triggers(html: str) -> list[RawTrigger]:
     """Parse every trigger row (vote counts + top comment) from a media page."""
     tree = HTMLParser(html)
@@ -116,7 +155,7 @@ def parse_media_triggers(html: str) -> list[RawTrigger]:
         # The top community comment is the "motivation". Explicitly avoid the
         # blurred scene-alert preview text (.verifiedDescriptionComment).
         comment_node = container.css_first("div.commentsContainer div.comment div.commentText")
-        motivation = comment_node.text(strip=True) if comment_node else None
+        motivation = _comment_text(comment_node)
 
         triggers.append(
             RawTrigger(

@@ -65,8 +65,10 @@ uv run letterboxd-cw scrape <list-url> --json --output-path ./data --output-name
 | `--limit` | all | Only scrape the first N films |
 | `--proxy` / `--engine` / `--no-cache` | — | Fetch overrides |
 
-Output columns: `Date,Name,Year,Letterboxd URI` (Date is the scrape date). Year and the `boxd.it`
-short link come from each film page, so scraping fetches one page per film (cached and concurrent).
+Output columns: `Date,Name,Year,Letterboxd URI,Original Name` (Date is the scrape date). Year, the
+`boxd.it` short link, and the original-language title (for foreign films) come from each film page,
+so scraping fetches one page per film (cached and concurrent). `Original Name` is used later by
+`analyse` as a search fallback when a film is indexed on DoesTheDogDie under its original title.
 
 ### `analyse` — attach content warnings
 
@@ -75,21 +77,23 @@ uv run letterboxd-cw analyse ./data/watchlist.csv
 uv run letterboxd-cw analyse https://letterboxd.com/official/list/letterboxds-top-500-films/
 ```
 
-Accepts a CSV/JSON file (with at least `Name`, ideally `Date,Name,Year,Letterboxd URI`) **or** a
-Letterboxd list URL (which is scraped first). Produces a JSON list where each movie gains a
+Accepts a CSV/JSON file (with at least `Name`, ideally `Date,Name,Year,Letterboxd URI,Original Name`)
+**or** a Letterboxd list URL (which is scraped first). Produces a JSON list where each movie gains a
 `doesthedogdie_uri` and a `triggers` map:
 
 ```json
 {
+  "date": "2025-10-10",
   "name": "Marty Supreme",
   "year": 2025,
   "letterboxd_uri": "https://boxd.it/Off0",
+  "original_name": null,
   "doesthedogdie_uri": "https://www.doesthedogdie.com/media/1088466",
   "triggers": {
     "/is-a-child-abandoned-by-a-parent": {
       "href": "/is-a-child-abandoned-by-a-parent",
       "name": "Is a child abandoned by a parent?",
-      "category": "Abandonment",
+      "category": "abandonment",
       "motivation": "There is a moment where Marty says his dad left them...",
       "positive": 10,
       "negative": 17
@@ -98,37 +102,55 @@ Letterboxd list URL (which is scraped first). Produces a JSON list where each mo
 }
 ```
 
+Title matching normalises punctuation (a colon or en-dash won't break the search), and foreign-language
+films fall back to their `original_name` — so e.g. *Yura Was Here* resolves via its Russian title.
+
 ### `filter` — select by trigger criteria
 
 ```bash
 # Keep movies that show animal abuse (≥60% of voters agree)
 uv run letterboxd-cw filter watchlist-analysed.json --tags are-animals-abused --min-positive-percent 60
 
-# Keep movies WITHOUT a confirmed dog death; split into files of 50
-uv run letterboxd-cw filter watchlist-analysed.json --tags does-the-dog-die --exclude --max-entries 50
+# Consider several triggers at once (comma-separated — no spaces)
+uv run letterboxd-cw filter watchlist-analysed.json \
+  --tags are-animals-abused,is-there-dog-fighting --min-valuations 2
+
+# Keep movies WITHOUT confirmed animal abuse; split into files of 50
+uv run letterboxd-cw filter watchlist-analysed.json --tags are-animals-abused --exclude --max-entries 50
+
+# Emit a flat CSV (triggers omitted)
+uv run letterboxd-cw filter watchlist-analysed.json --tags are-animals-abused --csv
 ```
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `--tags` | all | Only consider these triggers (repeatable or comma/space separated) |
-| `--tags-exclude` | — | Consider all triggers except these |
+| `--tags` | all | Only consider these triggers. **Comma-separate** multiple (`--tags a,b,c`) or repeat the flag; spaces need quoting |
+| `--tags-exclude` | — | Consider all triggers except these (comma-separated or repeated) |
 | `--include` / `--exclude` | `include` | Keep movies that match, or that do not match |
 | `--min-valuations` | `10` | Minimum yes+no votes for a trigger to count |
 | `--min-positive` | — | Minimum yes votes for a trigger to count |
 | `--min-positive-percent` | `51` | Minimum yes percentage for a trigger to count |
+| `--triggers` | `keep_relevant` | Triggers kept in output: `keep` (all), `keep_relevant` (only `--tags` / non-`--tags-exclude`), or `delete` (none) |
+| `--json` / `--csv` | `json` | Output format. CSV is flat (movie columns only) and omits the `triggers` map |
 | `--soft` / `--hard` | `hard` | Soft emits filtered movies with `"excluded": true`; hard drops them |
 | `--keep-filtered` / `--exclude-filtered` | `exclude-filtered` | Alias of soft/hard |
 | `--max-entries` | — | Split output into files of at most N movies |
 
 A movie *matches* when it has at least one considered trigger that passes the validity thresholds.
+To pass several triggers in one flag, **comma-separate** them (`--tags a,b,c`) — a bare
+`--tags a b c` leaves `b c` as stray arguments (the command prints a hint if you do).
 
 ### `triggers` — browse or update the taxonomy
 
 ```bash
 uv run letterboxd-cw triggers                       # list the whole taxonomy
 uv run letterboxd-cw triggers animals neck does-a-cat-die   # filter + show descriptions
-uv run letterboxd-cw triggers update                # refresh config/triggers.json from the website
+uv run letterboxd-cw triggers update                # refresh the taxonomy from the website
 ```
+
+A taxonomy snapshot ships **inside the package**, so `triggers`/`analyse` work out of the box.
+`triggers update` scrapes the live site and saves the refreshed copy to your user config directory
+(via `platformdirs`), which then takes precedence over the bundled one.
 
 ## Global flags
 
@@ -149,6 +171,11 @@ All settings are read from environment variables or a `.env` file (copy `.env.ex
 | `LETTERBOXD_CW_CONSOLE_*` | Rich console (theme, colors, width) |
 | `LETTERBOXD_CW_LOG_*` | Log level, file rotation, JSON output |
 | `LETTERBOXD_CW_CONFIG_DIR` / `_OUTPUT_DIR` / `_CACHE_*` | Paths and caching |
+
+`CONFIG_DIR` (where `triggers update` writes) and `CACHE_DIR` default to per-user platform
+directories (`platformdirs`), so the CLI works from any working directory. `OUTPUT_DIR` defaults to
+`./output` relative to where you run the command. All are overridable via the env vars above or
+`--output-path`.
 
 ## Development
 
@@ -179,11 +206,10 @@ src/letterboxd_cw/
 ├── cli/                    # Typer app + commands (triggers, scrape, analyse, filter)
 ├── core/                   # models, settings, path resolution
 ├── scraping/               # fetcher (curl_cffi + playwright), cache, letterboxd/ddd parsers
-├── services/               # scrape, analyse, filter, triggers orchestration
+├── services/               # scrape.py, analyse.py, filter.py, triggers.py orchestration
 ├── io/                     # CSV/JSON readers and writers
+├── data/triggers.json      # bundled trigger taxonomy (fallback; `triggers update` writes a user copy)
 └── utils/                  # console, logging, output, concurrency, ...
-
-config/triggers.json        # trigger taxonomy (created/refreshed by `triggers update`)
 ```
 
 ## Notes on scraping etiquette

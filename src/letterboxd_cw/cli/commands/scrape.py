@@ -4,7 +4,6 @@ from pathlib import Path
 from typing import Annotated
 
 import structlog
-import typer
 from rich.progress import BarColumn, MofNCompleteColumn, Progress, SpinnerColumn, TextColumn
 from typer import Argument, Context, Option
 
@@ -13,9 +12,9 @@ from letterboxd_cw.core.paths import output_dir
 from letterboxd_cw.core.settings import FetchEngine, get_fetcher_config
 from letterboxd_cw.io.writers import build_output_path, epoch, write_movie_records
 from letterboxd_cw.scraping.letterboxd import list_slug_from_url
-from letterboxd_cw.services.scrape_service import scrape_list
+from letterboxd_cw.services.scrape import scrape_list
 from letterboxd_cw.utils.console import get_console
-from letterboxd_cw.utils.output import OutputFormat, echo_json
+from letterboxd_cw.utils.output import OutputFormat, render_output
 
 console = get_console()
 log = structlog.get_logger()
@@ -79,8 +78,8 @@ def scrape_command(
     path = build_output_path(directory, name, ext)
     write_movie_records(records, path)
 
-    if fmt == OutputFormat.json:
-        echo_json({"films": len(records), "output": str(path)})
-    else:
-        console.print(f"[info]Scraped {len(records)} films[/info] -> {path}")
-    raise typer.Exit(0)
+    render_output(
+        {"films": len(records), "output": str(path)},
+        fmt,
+        text_render=lambda: console.print(f"[info]Scraped {len(records)} films[/info] -> {path}"),
+    )

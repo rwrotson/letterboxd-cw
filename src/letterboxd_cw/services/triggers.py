@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from letterboxd_cw.core.models import TriggerDef
-from letterboxd_cw.core.paths import config_triggers_path, ensure_dir, resolve_triggers_path
+from letterboxd_cw.core.paths import atomic_write_text, config_triggers_path, resolve_triggers_path
 from letterboxd_cw.scraping import doesthedogdie as ddd
 from letterboxd_cw.scraping.fetcher import Fetcher
 
@@ -52,10 +52,9 @@ def load_triggers(path: Path | None = None) -> list[TriggerDef]:
     """Load trigger definitions from ``config/triggers.json``."""
     source = path or resolve_triggers_path()
     if not source.exists():
-        msg = (
-            f"Triggers file not found at {source}. "
-            "Run `letterboxd-cw triggers update` to create it."
-        )
+        # The bundled taxonomy ships with the package, so this only triggers if a
+        # caller passes an explicit missing *path*.
+        msg = f"Triggers file not found at {source}."
         raise FileNotFoundError(msg)
     payload = json.loads(source.read_text(encoding="utf-8"))
     return [TriggerDef.model_validate(item) for item in payload]
@@ -135,7 +134,6 @@ def update_triggers(fetcher: Fetcher, path: Path | None = None) -> list[TriggerD
     html = fetcher.get(ddd.TRIGGERS_URL)
     defs = ddd.parse_triggers_taxonomy(html)
     target = path or config_triggers_path()
-    ensure_dir(target.parent)
     payload = [d.model_dump() for d in defs]
-    target.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    atomic_write_text(target, json.dumps(payload, indent=2, ensure_ascii=False))
     return defs

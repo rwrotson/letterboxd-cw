@@ -3,7 +3,7 @@ from collections.abc import Callable
 import pytest
 
 from letterboxd_cw.scraping import doesthedogdie as ddd
-from letterboxd_cw.services import triggers_service as ts
+from letterboxd_cw.services import triggers as ts
 
 
 @pytest.fixture
