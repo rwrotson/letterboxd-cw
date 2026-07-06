@@ -23,3 +23,16 @@ First public release.
   atomic writes, and per-worker request throttling. No API key required.
 - Rich terminal output, structlog logging (console or JSON), and environment/`.env` configuration via
   Pydantic Settings.
+
+## v0.1.1 (2026-07-06)
+
+### Refactor
+
+- new flow for docs deploy
+
+## v0.1.0 (2026-07-06)
+
+### Feat
+
+- fully working build
+- first sketch implemented
