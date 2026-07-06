@@ -498,7 +498,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/5e/73/e01e4c5e11ad0494f
 
 [[package]]
 name = "letterboxd-cw"
-version = "0.4.1"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "curl-cffi" },
